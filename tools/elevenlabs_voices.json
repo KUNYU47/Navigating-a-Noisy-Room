@@ -1,0 +1,118 @@
+{
+  "_note": "ElevenLabs premade voices, one fixed voice per character (briefs: tools/script_timing.py CHARACTERS). No API key here; the key lives in the git-ignored elevenlab.env. speed 0.7-1.2; seed fixed per character so retakes are reproducible. All voices are ElevenLabs default voices (free-tier API cannot use library voices such as Clyde).",
+  "model_id": "eleven_flash_v2_5",
+  "characters": {
+    "WIT": {
+      "name": "Wes",
+      "voice": "Callum",
+      "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+      "why": "husky medium-low male; slower and guarded vs Theo (same register, rougher texture)",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.8,
+        "style": 0.15,
+        "use_speaker_boost": true,
+        "speed": 0.9
+      },
+      "seed": 1101
+    },
+    "DEC": {
+      "name": "Theo",
+      "voice": "Eric",
+      "voice_id": "cjVigY5qzO86Huf0OWal",
+      "why": "smooth medium-low male, close in pitch to Wes but clean and quicker, over-confident",
+      "settings": {
+        "stability": 0.45,
+        "similarity_boost": 0.8,
+        "style": 0.35,
+        "use_speaker_boost": true,
+        "speed": 1.1
+      },
+      "seed": 2201
+    },
+    "REG": {
+      "name": "Frank",
+      "voice": "Bill",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "why": "older, weathered male (ElevenLabs default voice, usable on the free API tier); slow and loose (tipsy), clearly different grain from Wes (Callum)",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.75,
+        "style": 0.4,
+        "use_speaker_boost": true,
+        "speed": 0.88
+      },
+      "seed": 3301
+    },
+    "BNC": {
+      "name": "Dre",
+      "voice": "Brian",
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "why": "deep resonant male, slow and unflappable",
+      "settings": {
+        "stability": 0.7,
+        "similarity_boost": 0.8,
+        "style": 0.1,
+        "use_speaker_boost": true,
+        "speed": 0.9
+      },
+      "seed": 4401
+    },
+    "MIA": {
+      "name": "Mia",
+      "voice": "Jessica",
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "why": "bright, clear, playful female",
+      "settings": {
+        "stability": 0.45,
+        "similarity_boost": 0.8,
+        "style": 0.35,
+        "use_speaker_boost": true,
+        "speed": 1.0
+      },
+      "seed": 5501
+    },
+    "JUN": {
+      "name": "June",
+      "voice": "Laura",
+      "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+      "why": "medium-low, dry and sassy female, laughs easily",
+      "settings": {
+        "stability": 0.45,
+        "similarity_boost": 0.8,
+        "style": 0.3,
+        "use_speaker_boost": true,
+        "speed": 1.0
+      },
+      "seed": 6601
+    },
+    "BAR": {
+      "name": "Rosa",
+      "voice": "Matilda",
+      "voice_id": "XrExE9yKIg1WjnnlVkGX",
+      "why": "low-medium, calm, patient, firm female",
+      "settings": {
+        "stability": 0.65,
+        "similarity_boost": 0.8,
+        "style": 0.1,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "seed": 7701
+    },
+    "COA": {
+      "name": "Priya",
+      "voice": "Sarah",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "why": "medium-high, quick, flustered female",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8,
+        "style": 0.35,
+        "use_speaker_boost": true,
+        "speed": 1.12
+      },
+      "seed": 8801
+    }
+  }
+}

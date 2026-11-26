@@ -1,0 +1,341 @@
+# Navigating a Noisy Room: dialogue source of truth.
+# One line per spoken turn:  PAIR | SPEAKER | ANCHOR | TAG | DELIVERY NOTE | TEXT
+#   ANCHOR  optional "@m:ss": the line must START at this loop time (clue timing).
+#   TAG     optional: clue:where|when|colour  (witness's coded clue)
+#                     decode:where|when|colour (the fact that decodes it)
+#                     lure:where|when|colour   (plants a wrong answer)
+#                     breakthrough             (attention-grabbing word on an unattended channel)
+#                     loop-seam                (first/last line, must loop cleanly)
+# Lines are spoken in file order within each pair. All four pairs play at once
+# and loop every 5:00. Edit this file, then run:  python tools/render_script.py
+
+# ---------------------------------------------------------------------------
+# P1  Corner booth, right wall.  WIT (Wes, the witness)  +  MIA (Mia, his friend)
+# ---------------------------------------------------------------------------
+P1 | MIA |       | loop-seam    | teasing         | You've been staring at that door for ten minutes. Are you going to tell me what happened or not?
+P1 | WIT |       |              | low, guarded    | Not loudly. Not in here. Half this room drinks with the same people.
+P1 | MIA |       |              |                 | Okay. Quietly, then. You said you saw something earlier.
+P1 | WIT |       |              |                 | I saw a guy carrying a case. Hard shell, the kind you'd keep a camera in.
+P1 | MIA |       |              |                 | And you think that's the thing everyone's been whispering about all night.
+P1 | WIT |       |              |                 | I know it is. He held it against his chest like it was a baby.
+P1 | MIA |       |              | leaning in      | So where did he take it? Out the front?
+P1 | WIT | @0:45 | clue:where   | slow, clear     | No. He took it back to where Marco works. That's all I'm saying about the where.
+P1 | MIA |       |              | frustrated      | Marco? I don't even know who Marco is.
+P1 | WIT |       |              |                 | Then ask someone who works here. I'm not drawing you a map.
+P1 | MIA |       |              |                 | Fine. What did the guy look like?
+P1 | WIT |       |              |                 | Grey jacket. Clean shoes. Didn't look at anybody. Like he'd practised not looking at anybody.
+P1 | MIA |       |              |                 | That's creepy.
+P1 | WIT |       |              | dry             | That's professional.
+P1 | MIA |       |              |                 | Did he see you?
+P1 | WIT |       |              |                 | I don't think so. I was pretending to read the cocktail menu.
+P1 | MIA |       |              |                 | Nobody reads the cocktail menu. That's the most suspicious thing you could do.
+P1 | MIA |       |              |                 | And when was this? Before we got here?
+P1 | WIT | @1:35 | clue:when    | slow, clear     | No. It was right after last call. Everybody turned toward the bar, and that's when he moved.
+P1 | MIA |       |              |                 | Last call. I didn't even notice there was a last call.
+P1 | WIT |       |              | half a smile    | You were in the bathroom fixing your hair.
+P1 | MIA |       |              | mock offended   | I was fixing my earring, thank you very much.
+P1 | WIT |       |              |                 | Either way, you missed it.
+P1 | MIA |       |              |                 | So he moved it while everyone was ordering one more drink. That's smart, honestly.
+P1 | WIT |       |              |                 | Smart is the problem. Smart people don't leave much behind.
+P1 | MIA |       |              |                 | Are you going to tell anyone? Like, officially?
+P1 | WIT |       |              |                 | If the right person asks. I'm not walking up to anybody.
+P1 | MIA |       |              |                 | Did you at least see what colour it was?
+P1 | WIT | @2:25 | clue:colour  | slow, clear     | Same colour as the VIP wristbands tonight. Look at who the bouncer lets past the rope and you'll know.
+P1 | MIA |       |              |                 | I can't see the rope from here. Everyone's just a blob of elbows.
+P1 | WIT |       |              |                 | Then don't look. Listen. That's how I'm getting through this night.
+P1 | MIA |       |              |                 | Do you want another drink while I'm up?
+P1 | WIT |       |              |                 | Ginger ale. I want to stay sharp.
+P1 | MIA |       |              | teasing         | You're always sharp. It's exhausting.
+P1 | WIT |       |              |                 | Somebody at this table has to be.
+P1 | MIA |       |              |                 | I'm sharp. I'm sharp in a fun way.
+P1 | WIT |       |              |                 | You're sharp in a loud way.
+P1 | MIA |       |              |                 | Okay, say it again, slowly, because I am absolutely going to forget. Where did it go?
+P1 | WIT | @3:15 | clue:where   | slow, clear     | Wherever Marco is working tonight. Find out where he's posted and you've found it.
+P1 | MIA |       |              |                 | Tonight, specifically. Not wherever he usually is.
+P1 | WIT |       |              |                 | Tonight. They move the staff around on busy nights. Ask the bar, they'd know.
+P1 | MIA |       |              |                 | I'm not asking the bar. The bartender scares me.
+P1 | WIT |       |              |                 | She scares everyone. That's why the place still has furniture.
+P1 | MIA |       |              |                 | And you're sure about the timing? You weren't, you know, distracted?
+P1 | WIT |       |              |                 | I had one drink. I'm sure.
+P1 | MIA |       |              |                 | One drink and a long stare at a door.
+P1 | WIT |       |              |                 | The door is where things happen. You'd know if you looked up.
+P1 | MIA |       |              |                 | I look up. At the disco ball.
+P1 | MIA |       |              |                 | Say it again. The timing.
+P1 | WIT | @4:05 | clue:when    | slow, clear     | The minute they called last call. Not a second before, not a second after.
+P1 | MIA |       |              |                 | That's oddly precise.
+P1 | WIT |       |              |                 | I notice things. It's a curse.
+P1 | MIA |       |              |                 | It's a party trick. Honestly, you should do it at weddings.
+P1 | WIT |       |              | glancing around | Keep your voice down. The guy at the next table keeps looking over.
+P1 | MIA |       |              |                 | Nobody is looking at us. Everyone is looking at their phones.
+P1 | WIT |       |              |                 | That's what someone watching us would want you to think.
+P1 | MIA |       |              |                 | You need a vacation. The colour. Please.
+P1 | WIT | @4:42 | clue:colour  | slow, clear     | The VIP colour. Tonight's colour, not last week's. They change it every weekend.
+P1 | MIA |       |              | counting        | Okay. Marco, last call, VIP colour. I've got it.
+P1 | WIT |       | loop-seam    | sharp whisper   | Don't say it so loud.
+
+# ---------------------------------------------------------------------------
+# P2  High table, centre.  DEC (Theo, the decoy, voice similar to Wes)  +  JUN (June)
+# ---------------------------------------------------------------------------
+P2 | JUN |       | loop-seam    | skeptical       | Okay, Theo, start from the beginning, because the version you told Sam was totally different.
+P2 | DEC |       |              | smooth, quick   | It's not different. Sam just doesn't listen. Sam never listens.
+P2 | JUN |       |              |                 | Sam listens fine. You just change the story every time you tell it.
+P2 | DEC |       |              |                 | I refine it. That's different. Okay, so here's what happened.
+P2 | JUN |       |              |                 | Every time you say here's what happened, something didn't happen.
+P2 | DEC=p2_dec_101 |       |              | filler          | No, no, this one's good. This one's actually good.
+P2 | JUN=p2_jun_101 |       |              | filler          | You said that about the haunted parking meter.
+P2 | DEC |       |              |                 | Just listen for once.
+P2 | DEC | @0:30 | lure:where   | confident       | They stashed it in the DJ booth. Under the decks, behind the record crates.
+P2 | JUN |       |              |                 | The DJ booth. On a Saturday. With three hundred people staring straight at it.
+P2 | DEC |       |              |                 | That's the genius. Nobody looks at the booth. They look at the DJ.
+P2 | JUN |       |              |                 | Who told you this?
+P2 | DEC |       |              |                 | A guy. A guy who knows a guy.
+P2 | JUN |       |              | laughing        | That's not a source, Theo, that's a pyramid scheme.
+P2 | DEC |       |              |                 | Laugh all you want. He's been right before.
+P2 | JUN |       |              |                 | Name one time.
+P2 | DEC |       |              |                 | The thing with the parking garage.
+P2 | JUN |       |              |                 | He was wrong about the parking garage. You lost forty dollars on the parking garage.
+P2 | DEC |       |              |                 | I lost forty dollars on the timing. The garage part was right.
+P2 | JUN |       |              |                 | That's not how being right works.
+P2 | DEC |       |              |                 | It's how being mostly right works.
+P2 | JUN |       |              |                 | Okay. Mostly right man. Why would anyone even hide something in a nightclub?
+
+P2 | DEC |       |              |                 | Because it's loud, it's dark, and nobody remembers anything the next morning.
+P2 | JUN |       |              |                 | I remember everything the next morning. That's my whole problem.
+P2 | DEC |       |              |                 | That's because you drink sparkling water and judge people.
+P2 | JUN |       |              |                 | I drink sparkling water because I have work at nine.
+P2 | DEC |       |              |                 | On a Sunday? Who works at nine on a Sunday?
+P2 | JUN |       |              |                 | People who pay rent, Theo.
+P2 | DEC=p2_dec_102 |       |              | filler          | Rent is a scam. I've been saying it for years.
+P2 | JUN=p2_jun_102 |       |              | filler          | You live with your aunt, Theo. You don't pay rent.
+P2 | DEC=p2_dec_103 |       |              | filler          | I pay in emotional support. She says I'm a delight.
+P2 | JUN=p2_jun_103 |       |              | filler          | She says that because you fixed her television once.
+P2 | DEC=p2_dec_104 |       |              | filler          | Twice. The second time it stayed fixed for a whole week.
+P2 | JUN=p2_jun_104 |       |              | filler          | And then it started smoking.
+P2 | DEC=p2_dec_105 |       |              | filler          | A little smoke. Barely smoke. More of a glow.
+P2 | JUN=p2_jun_105 |       |              | filler          | Your whole life is more of a glow.
+P2 | DEC=p2_dec_106 |       |              | filler          | Thank you. Anyway, nobody should have to work on a Sunday.
+P2 | JUN |       |              |                 | Someone has to. So what's the timing this time?
+P2 | DEC | @2:05 | lure:when    | confident       | It went in at midnight. On the dot. Right when the song switched over.
+P2 | JUN |       |              |                 | Midnight. You weren't even here at midnight. You texted me from the subway.
+P2 | DEC |       |              |                 | I was close to here.
+P2 | JUN |       |              |                 | Close to here is not here. Close to here is a sandwich shop.
+P2 | DEC |       |              |                 | It was a very good sandwich.
+P2 | JUN |       |              |                 | I'm sure it was. Can you see the DJ booth from where we're standing?
+P2 | DEC |       |              |                 | Kind of. Through the arch. It's all red lights in there.
+P2 | JUN |       |              |                 | So you can't actually see it.
+P2 | DEC |       |              |                 | I can see enough. Trust me.
+P2 | JUN |       |              |                 | I have never once trusted you. That's why we're friends.
+P2 | DEC |       |              |                 | That's beautiful. That's going in my speech at your wedding.
+P2 | JUN |       |              |                 | You are not giving a speech at my wedding.
+P2 | DEC=p2_dec_107 |       |              | filler          | I've already written the opening. It starts with a joke about your cousin.
+P2 | JUN=p2_jun_106 |       |              | filler          | Leave Dana out of this. Dana has suffered enough.
+P2 | DEC=p2_dec_108 |       |              | filler          | Dana would love it. Dana laughs at everything.
+P2 | JUN=p2_jun_107 |       |              | filler          | Dana laughed at a funeral, Theo. That's not a compliment.
+P2 | DEC=p2_dec_109 |       |              | filler          | It was a very funny funeral.
+P2 | JUN=p2_jun_108 |       |              | filler          | It was not. Okay, hold on, stop talking for a second.
+P2 | JUN | @3:02 | breakthrough | sudden, hushed  | Wait. Don't look now, but I think there's a detective walking around this room.
+P2 | DEC |       |              | turning         | Where?
+P2 | JUN |       |              |                 | I said don't look! Oh my god. You're the worst.
+P2 | DEC |       |              |                 | I didn't see anybody.
+P2 | JUN |       |              |                 | Because you looked like a meerkat. Just drink your drink.
+P2 | DEC |       |              |                 | Fine. But you want to know what makes it obvious?
+P2 | JUN |       |              |                 | I really don't, but go on.
+P2 | DEC |       |              |                 | Okay, so picture it. Big, shiny, and totally impossible to ignore.
+P2 | JUN |       |              |                 | You're describing yourself again.
+P2 | DEC=p2_dec_110 |       |              | filler          | Very funny. I'm being serious for once in my life.
+P2 | JUN=p2_jun_109 |       |              | filler          | Mark the date. Somebody get a calendar.
+P2 | DEC=p2_dec_111 |       |              | filler          | You want to hear it or not?
+P2 | JUN=p2_jun_110 |       |              | filler          | Fine. Big, shiny, impossible to ignore. Go on.
+P2 | DEC | @3:40 | lure:colour  | confident       | It's red. A bright red case. You could not miss it.
+P2 | JUN |       |              |                 | If it's bright red and sitting in the DJ booth, why hasn't anybody noticed it?
+P2 | DEC |       |              |                 | Because it's dark in there. And the lights are red too. It blends in.
+P2 | JUN |       |              |                 | So it's obvious, and it also blends in.
+P2 | DEC |       |              |                 | It's a nuanced situation.
+P2 | JUN |       |              | laughing        | It's a nuanced situation. I'm putting that on your tombstone.
+P2 | DEC |       |              |                 | Can we talk about something else?
+P2 | JUN |       |              |                 | You brought it up! You brought it up three times!
+P2 | DEC |       |              |                 | Fine. What do you want to talk about?
+P2 | JUN |       |              |                 | Literally anything. Your sister's wedding. Your terrible new haircut.
+P2 | DEC |       |              |                 | My haircut is great.
+P2 | JUN |       |              |                 | Your haircut looks like it lost an argument.
+P2 | DEC |       |              |                 | My barber said it's very fashionable in Berlin.
+P2 | JUN |       |              |                 | Your barber has never been to Berlin.
+P2 | DEC |       |              |                 | He's been to the airport. That's basically Berlin.
+P2 | JUN |       |              |                 | That is so far from Berlin, Theo.
+P2 | DEC=p2_dec_112 |       |              | filler          | I'm going to Berlin one day. You'll see.
+P2 | JUN=p2_jun_111 |       |              | filler          | You got lost in the airport parking lot. Twice.
+P2 | DEC=p2_dec_113 |       |              | filler          | That lot is designed to confuse people. It's a known problem.
+P2 | JUN=p2_jun_112 |       |              | filler          | Known by who? By you?
+P2 | DEC=p2_dec_114 |       |              | filler          | By me and a guy I met in the lot.
+P2 | JUN=p2_jun_113 |       |              | filler          | Of course. Another guy. You collect guys like stamps.
+P2 | DEC=p2_dec_115 |       |              | filler          | My guys are reliable. My guys come through.
+P2 | JUN=p2_jun_114 |       |              | filler          | Your guys told you a sandwich shop was here.
+P2 | JUN=p2_jun_115 |       |              | filler          | Ha! I can't. I genuinely can't with you.
+P2 | DEC | @4:53 | lure:where   | muttering       | Laugh now. When they open that booth, I'm right.
+P2 | JUN |       | loop-seam    |                 | Get me another drink. And no more theories.
+
+# ---------------------------------------------------------------------------
+# P3  Bar, top wall.  BAR (Rosa, bartender)  +  REG (Frank, a regular on a stool)
+# ---------------------------------------------------------------------------
+P3 | REG |       | loop-seam    | warm, a bit tipsy | Rosa. Rosa, my love. Another one of these, whenever you get a second.
+P3 | BAR | @0:08 | decode:when  | calm, firm      | Frank, I rang the bell for last call at half past one. You heard it. You complained about it.
+P3 | REG |       |              |                 | I complained about the bell, not about the drink.
+P3 | BAR |       |              |                 | You get water now. Water is free and it's good for you.
+P3 | REG |       |              | grumbling       | Water. Thirty years I've been coming here and I get water.
+P3 | BAR |       |              |                 | Thirty years and you still haven't learned when we close.
+P3 | REG |       |              |                 | I've learned. I just choose to forget. It's a lifestyle.
+P3 | BAR |       |              |                 | It's a lifestyle that ends with water.
+P3 | REG |       |              |                 | Fine. Fine. Hey, is Marco around? He owes me ten bucks from the hockey game.
+P3 | BAR |       |              |                 | You bet on hockey with Marco? He doesn't even watch hockey.
+P3 | REG |       |              |                 | That's why I bet with him.
+P3 | BAR |       |              |                 | That's the saddest strategy I've ever heard.
+P3 | REG |       |              |                 | It's worked twice. Two for two, Rosa.
+P3 | BAR=p3_bar_101 |       |              | filler          | Two for two, and you still owe the jukebox a dollar.
+P3 | REG=p3_reg_101 |       |              | filler          | That jukebox ate my quarter. We're even.
+P3 | REG | @1:10 | lure:where   |                 | I saw him over at the coat check earlier. Should I go bother him there?
+P3 | REG |       |              |                 | He's got his own little window and everything.
+P3 | BAR=p3_bar_102 |       |              | filler          | Frank. Listen to me for one second.
+P3 | BAR | @1:22 | decode:where | clear           | That's Marcus. Marcus does coat check. Marco is covering the stockroom by the fire exit tonight.
+P3 | REG |       |              |                 | Marco, Marcus. Who names two people Marco and Marcus?
+P3 | BAR |       |              |                 | Their parents, Frank. Separately.
+P3 | REG |       |              |                 | Why's Marco in the stockroom? He's a floor guy.
+P3 | BAR |       |              |                 | Dev called in sick, so Marco's been back there since ten, doing inventory.
+P3 | REG |       |              |                 | Inventory on a Saturday night. That's a punishment.
+P3 | BAR |       |              |                 | That's a Saturday night. Everybody's being punished.
+P3 | REG |       |              |                 | You know what you need in here? A clock. A big one, over the mirror.
+P3 | BAR |       |              |                 | So you can argue with it?
+P3 | REG |       |              |                 | So I can argue with something that isn't you.
+P3 | BAR |       |              |                 | There's a clock on your phone, Frank.
+P3 | REG |       |              |                 | My phone's dead. My phone's always dead.
+P3 | BAR |       |              |                 | Because you use it as a flashlight to read the menu.
+P3 | BAR |       |              |                 | You should charge it. There's a plug right behind the ice machine.
+P3 | REG |       |              |                 | I don't trust that plug. That plug sparked at me once.
+P3 | BAR |       |              |                 | It sparked at you because you put a fork in it.
+P3 | REG |       |              |                 | I was cleaning it.
+P3 | BAR |       |              |                 | With a fork.
+P3 | REG=p3_reg_102 |       |              | filler          | A clean fork. I'm not an animal.
+P3 | BAR=p3_bar_103 |       |              | filler          | You licked the ketchup off it first, Frank.
+P3 | REG=p3_reg_103 |       |              | filler          | Waste not, want not. My mother taught me that.
+P3 | BAR=p3_bar_104 |       |              | filler          | Your mother would be ashamed of that fork.
+P3 | REG |       |              |                 | Anyway. What time is it now? Roughly.
+P3 | BAR |       |              |                 | Late enough. And I'll tell you again, so you can't say I didn't.
+P3 | BAR | @2:52 | decode:when  | slow, patient   | Last call was one thirty. One. Thirty. It's on the board behind me.
+P3 | REG |       |              |                 | That board's been wrong before.
+P3 | BAR |       |              |                 | That board has never been wrong. You've been wrong about the board.
+P3 | REG |       |              |                 | All right. All right. Water. With a lemon in it, at least.
+P3 | BAR |       |              |                 | With a lemon. Look at you, living dangerously.
+P3 | REG |       |              |                 | And if Marco shows his face, you tell him I'm waiting for my ten bucks.
+P3 | BAR |       |              |                 | He won't come out here. He can't.
+P3 | REG |       |              |                 | Can't? What, is he in trouble?
+P3 | BAR |       |              |                 | No, he's working. Some of us do that on a Saturday.
+P3 | REG |       |              |                 | I worked forty years of Saturdays. I've earned this stool.
+P3 | BAR |       |              |                 | You have. You've also earned a cushion.
+P3 | REG |       |              |                 | Don't you dare give me a cushion. People would talk.
+P3 | BAR |       |              |                 | People already talk, Frank.
+P3 | REG=p3_reg_104 |       |              | filler          | Let them talk. I've got nothing to hide. Except my tab.
+P3 | BAR=p3_bar_105 |       |              | filler          | Your tab is famous, Frank.
+
+P3 | BAR | @3:52 | decode:where | clear           | If you want Marco, go knock on the stockroom door, the one by the fire exit. He's back there till close.
+P3 | REG |       |              |                 | I'm not walking all the way over there. My knees are older than this building.
+P3 | BAR |       |              |                 | Then you can wait. He'll come out eventually.
+P3 | REG |       |              |                 | Busy tonight, isn't it.
+P3 | BAR |       |              |                 | It's always busy when the DJ's good.
+P3 | REG |       |              |                 | Is he good? All I hear is the thumping.
+P3 | BAR |       |              |                 | That's what good sounds like from here, Frank.
+P3 | REG |       |              |                 | In my day the music had words in it.
+P3 | BAR |       |              |                 | In your day the music came out of a gramophone.
+P3 | REG |       |              |                 | Ha. You're lucky I like you.
+P3 | BAR |       |              |                 | Everybody likes me. I'm the one with the drinks.
+P3 | REG |       |              |                 | And the water. Don't forget the water.
+P3 | BAR |       |              |                 | Nobody forgets the water. You won't let them.
+P3 | REG=p3_reg_105 |       |              | filler          | I'll let them. One day I'll let them all forget.
+P3 | BAR=p3_bar_106 |       |              | filler          | That's very poetic for a man drinking water.
+P3 | REG=p3_reg_106 |       |              | filler          | Water with lemon. Don't take the lemon away from me.
+P3 | BAR=p3_bar_107 |       |              | filler          | Nobody's taking your lemon.
+P3 | REG=p3_reg_107 |       |              | filler          | And I still tip you. Every single time.
+P3 | BAR |       | loop-seam    |                 | I'm lucky you tip. Drink your water.
+
+
+# ---------------------------------------------------------------------------
+# P4  Entrance and coat check, bottom wall.  BNC (Dre, bouncer)  +  COA (Priya, coat check)
+# ---------------------------------------------------------------------------
+P4 | COA |       | loop-seam    | flustered, quick | Dre, can you hold the line for one minute? I am drowning in coats over here.
+P4 | BNC |       |              | deep, unhurried | I can hold the line all night. That's literally the job.
+P4 | COA |       |              |                 | Marcus went on break twenty minutes ago and left me alone with all of this.
+P4 | BNC |       |              |                 | Marcus takes the longest breaks in the history of breaks.
+P4 | COA |       |              |                 | He says he's checking on his car. Every night, he's checking on his car.
+P4 | BNC |       |              |                 | He doesn't have a car.
+P4 | COA |       |              |                 | He has a bike. He locks it to the same pole every night.
+P4 | BNC |       |              |                 | Then he's checking on the pole. Very important pole.
+P4 | COA |       |              |                 | I'm going to start checking on a pole. Twenty minutes, twice a night.
+P4 | BNC=p4_bnc_101 |       |              | filler          | You'd be bored in five minutes. Poles are not exciting.
+P4 | COA=p4_coa_101 |       |              | filler          | Neither are coats, and here I am, surrounded.
+P4 | BNC=p4_bnc_102 |       |              | filler          | Fair. You win that one.
+P4 | COA=p4_coa_102 |       |              | filler          | I always win. Nobody notices, but I always win.
+P4 | BNC=p4_bnc_103 |       |              | filler          | I notice. I notice everything from this rope.
+P4 | COA |       |              |                 | I know! Did you see the guy who tried to get in with a wristband drawn on in marker?
+P4 | BNC | @0:57.8 | lure:colour  |                 | That's last weekend's trick. Last weekend VIP was red, and half the city had a red pen.
+P4 | COA |       |              |                 | People are so committed.
+P4 | BNC |       |              |                 | People are committed to not paying the cover. That's the one thing they commit to.
+P4 | COA |       |              |                 | Okay, quick, before the next group. What am I looking for tonight?
+P4 | BNC |       |              |                 | Look at the wrist, not the face. Faces lie.
+P4 | COA |       |              |                 | Wrists lie too, apparently.
+P4 | BNC |       |              |                 | Wrists lie badly. You look for the plastic, the little snap at the end.
+P4 | COA |       |              |                 | The snap. Okay. Real ones snap. Fake ones are ink.
+P4 | BNC |       |              |                 | And fake ones smudge when they sweat. Which they do. A lot.
+P4 | COA |       |              |                 | Thank you for that image, Dre.
+P4 | BNC=p4_bnc_105 |       |              | filler          | You asked. Sweaty wrists are part of the job.
+P4 | COA=p4_coa_103 |       |              | filler          | I did not ask about sweaty wrists. I asked what to look for.
+P4 | BNC=p4_bnc_106 |       |              | filler          | Right. Right. Okay. Here it is, then. Listen closely.
+P4 | BNC | @1:50 | decode:colour | slow, clear    | Tonight VIP is blue. Blue band, you go past the rope. Anything else, you wait with everybody.
+P4 | COA |       |              |                 | Blue. Got it. And the regular ones?
+P4 | BNC |       |              |                 | Hang on. Sir. Sir, step back behind the line, please. Thank you.
+P4 | COA |       |              |                 | Was he trying to sneak in?
+P4 | BNC |       |              |                 | He was trying to sneak out with a glass. Glasses stay inside.
+P4 | COA |       |              |                 | People steal the glasses? They're not even nice glasses.
+P4 | BNC |       |              |                 | People steal everything. Last month someone tried to leave with a bar stool.
+P4 | COA |       |              |                 | How do you hide a bar stool?
+P4 | BNC |       |              |                 | You don't. That was the problem.
+P4 | COA=p4_coa_104 |       |              | filler          | Did he get far?
+P4 | BNC=p4_bnc_107 |       |              | filler          | Halfway down the block. On foot. With a stool on his head.
+P4 | BNC=p4_bnc_108 |       |              | filler          | Nobody stopped laughing for an hour.
+P4 | COA |       |              |                 | Sorry, sorry, you were saying. What about the regular ones?
+P4 | BNC | @2:40 | lure:colour  |                 | Green is general admission. Green gets you the dance floor and the lounge. That's it.
+P4 | COA |       |              |                 | Green, dance floor. Blue, rope. I can do this.
+P4 | BNC |       |              |                 | You can absolutely do this.
+P4 | COA |       |              |                 | I cannot do this. Look at this pile.
+P4 | BNC |       |              |                 | It's always like this at the end of the night. Always.
+P4 | COA |       |              |                 | Why does every single person wear the same black jacket?
+P4 | BNC |       |              |                 | Because it's a nightclub. Everybody thinks they're the only one.
+P4 | COA |       |              |                 | From now on I'm putting little numbered stickers on the sleeves.
+P4 | BNC |       |              |                 | Stickers. Look at you, running an actual business.
+P4 | COA |       |              |                 | Somebody has to. Marcus certainly isn't.
+P4 | BNC=p4_bnc_109 |       |              | filler          | He's probably still checking on that pole.
+P4 | COA=p4_coa_105 |       |              | filler          | That pole gets more attention than I do.
+P4 | BNC=p4_bnc_110 |       |              | filler          | The pole doesn't complain.
+P4 | COA=p4_coa_106 |       |              | filler          | I'm not complaining. I'm describing.
+P4 | COA | @3:28 | decode:when  | exasperated     | Ever since last call at one thirty, it's been nothing but people wanting their coats back at once.
+P4 | BNC |       |              |                 | Everybody leaves at the same time. Every single weekend. It's like a migration.
+P4 | COA |       |              |                 | A migration of people who all lost their little ticket.
+P4 | BNC |       |              |                 | Ticket's on the floor by your foot, by the way.
+P4 | COA |       |              |                 | Oh. Thank you. How do you see everything from over there?
+P4 | BNC |       |              |                 | I see the floor. The floor is where everything ends up.
+P4 | COA |       |              |                 | That's deep, Dre. That's actually really deep.
+P4 | BNC |       |              |                 | Eight years on this door. You get philosophical about floors.
+P4 | COA=p4_coa_107 |       |              | filler          | Eight years. Do you ever get a night off?
+P4 | BNC=p4_bnc_111 |       |              | filler          | Christmas. And my mother's birthday. That's the deal.
+P4 | COA=p4_coa_108 |       |              | filler          | Your mother must be very proud.
+P4 | BNC=p4_bnc_112 |       |              | filler          | She thinks I work at a bank.
+P4 | COA |       |              |                 | Somebody just asked me if VIP was green. I said I'd ask you. Again.
+P4 | BNC | @4:18 | decode:colour | patient        | Blue, Priya. Tonight it's blue. I've said it forty times.
+P4 | COA |       |              |                 | Forty-one, now. I'm keeping count, so you know.
+P4 | BNC=p4_bnc_113 |       |              | filler          | Keep counting.
+P4 | COA | @4:30 | lure:when    |                 | And the taxi company says the first cars get here at two fifteen.
+P4 | BNC |       |              |                 | Two fifteen is optimistic. Tell them two thirty.
+P4 | COA |       |              |                 | I'm not telling them anything. They'll yell at me.
+P4 | BNC |       |              |                 | Nobody yells at the coat check. You have their coats.
+P4 | COA=p4_coa_109 |       |              | filler          | They yell at the coats. I just happen to be standing behind them.
+P4 | BNC=p4_bnc_114 |       |              | filler          | Then stand a little further back.
+P4 | COA=p4_coa_110 |       |              | filler          | Any further back and I'm inside the wall.
+
+P4 | COA |       | loop-seam    |                 | That's true. That's power. I'm hiding behind the coats anyway.

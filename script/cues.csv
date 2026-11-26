@@ -1,0 +1,312 @@
+clip_id,pair,speaker,start_s,end_s,duration_s,anchor_s,tag,text
+p1_mia_001,P1,MIA,0.00,4.60,4.60,,loop-seam,You've been staring at that door for ten minutes. Are you going to tell me what happened or not?
+p1_wit_001,P1,WIT,5.10,10.71,5.62,,,Not loudly. Not in here. Half this room drinks with the same people.
+p1_mia_002,P1,MIA,11.21,15.69,4.47,,,"Okay. Quietly, then. You said you saw something earlier."
+p1_wit_002,P1,WIT,16.19,22.83,6.64,,,"I saw a guy carrying a case. Hard shell, the kind you'd keep a camera in."
+p1_mia_003,P1,MIA,23.33,25.95,2.62,,,And you think that's the thing everyone's been whispering about all night.
+p1_wit_003,P1,WIT,26.45,31.42,4.97,,,I know it is. He held it against his chest like it was a baby.
+p1_mia_004,P1,MIA,31.92,34.18,2.26,,,So where did he take it? Out the front?
+p1_wit_004,P1,WIT,45.00,51.82,6.82,45.00,clue:where,No. He took it back to where Marco works. That's all I'm saying about the where.
+p1_mia_005,P1,MIA,52.32,55.26,2.94,,,Marco? I don't even know who Marco is.
+p1_wit_005,P1,WIT,55.76,60.44,4.68,,,Then ask someone who works here. I'm not drawing you a map.
+p1_mia_006,P1,MIA,60.94,63.02,2.08,,,Fine. What did the guy look like?
+p1_wit_006,P1,WIT,63.52,71.14,7.61,,,Grey jacket. Clean shoes. Didn't look at anybody. Like he'd practised not looking at anybody.
+p1_mia_007,P1,MIA,71.64,72.40,0.76,,,That's creepy.
+p1_wit_007,P1,WIT,72.90,74.46,1.57,,,That's professional.
+p1_mia_008,P1,MIA,74.96,75.68,0.71,,,Did he see you?
+p1_wit_008,P1,WIT,76.18,80.52,4.35,,,I don't think so. I was pretending to read the cocktail menu.
+p1_mia_009,P1,MIA,81.02,84.79,3.77,,,Nobody reads the cocktail menu. That's the most suspicious thing you could do.
+p1_mia_010,P1,MIA,85.14,88.73,3.58,,,And when was this? Before we got here?
+p1_wit_009,P1,WIT,95.00,103.68,8.68,95.00,clue:when,"No. It was right after last call. Everybody turned toward the bar, and that's when he moved."
+p1_mia_011,P1,MIA,104.18,107.67,3.49,,,Last call. I didn't even notice there was a last call.
+p1_wit_010,P1,WIT,108.17,111.04,2.87,,,You were in the bathroom fixing your hair.
+p1_mia_012,P1,MIA,111.54,113.48,1.94,,,"I was fixing my earring, thank you very much."
+p1_wit_011,P1,WIT,113.98,116.21,2.23,,,"Either way, you missed it."
+p1_mia_013,P1,MIA,116.71,122.35,5.64,,,"So he moved it while everyone was ordering one more drink. That's smart, honestly."
+p1_wit_012,P1,WIT,122.85,127.35,4.49,,,Smart is the problem. Smart people don't leave much behind.
+p1_mia_014,P1,MIA,127.85,131.29,3.44,,,"Are you going to tell anyone? Like, officially?"
+p1_wit_013,P1,WIT,131.79,136.36,4.57,,,If the right person asks. I'm not walking up to anybody.
+p1_mia_015,P1,MIA,136.86,139.38,2.52,,,Did you at least see what colour it was?
+p1_wit_014,P1,WIT,145.00,153.08,8.08,145.00,clue:colour,Same colour as the VIP wristbands tonight. Look at who the bouncer lets past the rope and you'll know.
+p1_mia_016,P1,MIA,153.58,157.46,3.88,,,I can't see the rope from here. Everyone's just a blob of elbows.
+p1_wit_015,P1,WIT,157.96,163.22,5.26,,,Then don't look. Listen. That's how I'm getting through this night.
+p1_mia_017,P1,MIA,163.72,165.17,1.45,,,Do you want another drink while I'm up?
+p1_wit_016,P1,WIT,165.67,168.13,2.46,,,Ginger ale. I want to stay sharp.
+p1_mia_018,P1,MIA,168.63,171.04,2.41,,,You're always sharp. It's exhausting.
+p1_wit_017,P1,WIT,171.54,174.56,3.02,,,Somebody at this table has to be.
+p1_mia_019,P1,MIA,175.06,177.28,2.22,,,I'm sharp. I'm sharp in a fun way.
+p1_wit_018,P1,WIT,177.78,179.80,2.02,,,You're sharp in a loud way.
+p1_mia_020,P1,MIA,180.30,186.63,6.33,,,"Okay, say it again, slowly, because I am absolutely going to forget. Where did it go?"
+p1_wit_019,P1,WIT,195.00,200.53,5.53,195.00,clue:where,Wherever Marco is working tonight. Find out where he's posted and you've found it.
+p1_mia_021,P1,MIA,201.03,204.56,3.53,,,"Tonight, specifically. Not wherever he usually is."
+p1_wit_020,P1,WIT,205.06,211.54,6.49,,,"Tonight. They move the staff around on busy nights. Ask the bar, they'd know."
+p1_mia_022,P1,MIA,212.04,214.85,2.81,,,I'm not asking the bar. The bartender scares me.
+p1_wit_021,P1,WIT,215.35,219.63,4.28,,,She scares everyone. That's why the place still has furniture.
+p1_mia_023,P1,MIA,220.13,224.32,4.18,,,"And you're sure about the timing? You weren't, you know, distracted?"
+p1_wit_022,P1,WIT,224.82,227.18,2.37,,,I had one drink. I'm sure.
+p1_mia_024,P1,MIA,227.68,229.53,1.84,,,One drink and a long stare at a door.
+p1_wit_023,P1,WIT,230.03,235.28,5.26,,,The door is where things happen. You'd know if you looked up.
+p1_mia_025,P1,MIA,235.78,238.46,2.68,,,I look up. At the disco ball.
+p1_mia_026,P1,MIA,238.81,240.71,1.90,,,Say it again. The timing.
+p1_wit_024,P1,WIT,245.00,250.12,5.12,245.00,clue:when,"The minute they called last call. Not a second before, not a second after."
+p1_mia_027,P1,MIA,250.62,251.80,1.19,,,That's oddly precise.
+p1_wit_025,P1,WIT,252.30,255.11,2.81,,,I notice things. It's a curse.
+p1_mia_028,P1,MIA,255.61,258.82,3.22,,,"It's a party trick. Honestly, you should do it at weddings."
+p1_wit_026,P1,WIT,259.32,265.07,5.75,,,Keep your voice down. The guy at the next table keeps looking over.
+p1_mia_029,P1,MIA,265.57,268.60,3.03,,,Nobody is looking at us. Everyone is looking at their phones.
+p1_wit_027,P1,WIT,269.10,271.85,2.75,,,That's what someone watching us would want you to think.
+p1_mia_030,P1,MIA,272.35,275.12,2.77,,,You need a vacation. The colour. Please.
+p1_wit_028,P1,WIT,282.00,289.88,7.88,282.00,clue:colour,"The VIP colour. Tonight's colour, not last week's. They change it every weekend."
+p1_mia_031,P1,MIA,290.38,294.75,4.37,,,"Okay. Marco, last call, VIP colour. I've got it."
+p1_wit_029,P1,WIT,295.25,296.78,1.53,,loop-seam,Don't say it so loud.
+p2_jun_001,P2,JUN,0.00,5.00,5.00,,loop-seam,"Okay, Theo, start from the beginning, because the version you told Sam was totally different."
+p2_dec_001,P2,DEC,5.50,9.30,3.81,,,It's not different. Sam just doesn't listen. Sam never listens.
+p2_jun_002,P2,JUN,9.80,13.53,3.73,,,Sam listens fine. You just change the story every time you tell it.
+p2_dec_002,P2,DEC,14.03,17.41,3.37,,,"I refine it. That's different. Okay, so here's what happened."
+p2_jun_003,P2,JUN,17.91,21.17,3.27,,,"Every time you say here's what happened, something didn't happen."
+p2_dec_101,P2,DEC,21.67,24.30,2.63,,,"No, no, this one's good. This one's actually good."
+p2_jun_101,P2,JUN,24.80,26.86,2.06,,,You said that about the haunted parking meter.
+p2_dec_003,P2,DEC,27.36,28.29,0.93,,,Just listen for once.
+p2_dec_004,P2,DEC,30.00,33.71,3.71,30.00,lure:where,"They stashed it in the DJ booth. Under the decks, behind the record crates."
+p2_jun_004,P2,JUN,34.21,39.05,4.84,,,The DJ booth. On a Saturday. With three hundred people staring straight at it.
+p2_dec_005,P2,DEC,39.55,42.67,3.12,,,That's the genius. Nobody looks at the booth. They look at the DJ.
+p2_jun_005,P2,JUN,43.17,44.12,0.95,,,Who told you this?
+p2_dec_006,P2,DEC,44.62,46.27,1.65,,,A guy. A guy who knows a guy.
+p2_jun_006,P2,JUN,46.77,49.28,2.51,,,"That's not a source, Theo, that's a pyramid scheme."
+p2_dec_007,P2,DEC,49.78,51.64,1.86,,,Laugh all you want. He's been right before.
+p2_jun_007,P2,JUN,52.14,53.08,0.94,,,Name one time.
+p2_dec_008,P2,DEC,53.58,54.76,1.18,,,The thing with the parking garage.
+p2_jun_008,P2,JUN,55.26,59.97,4.71,,,He was wrong about the parking garage. You lost forty dollars on the parking garage.
+p2_dec_009,P2,DEC,60.47,63.92,3.45,,,I lost forty dollars on the timing. The garage part was right.
+p2_jun_009,P2,JUN,64.42,66.02,1.60,,,That's not how being right works.
+p2_dec_010,P2,DEC,66.52,68.20,1.69,,,It's how being mostly right works.
+p2_jun_010,P2,JUN,68.70,73.16,4.45,,,Okay. Mostly right man. Why would anyone even hide something in a nightclub?
+p2_dec_011,P2,DEC,73.66,77.68,4.03,,,"Because it's loud, it's dark, and nobody remembers anything the next morning."
+p2_jun_011,P2,JUN,78.18,81.78,3.60,,,I remember everything the next morning. That's my whole problem.
+p2_dec_012,P2,DEC,82.28,85.37,3.09,,,That's because you drink sparkling water and judge people.
+p2_jun_012,P2,JUN,85.87,88.62,2.74,,,I drink sparkling water because I have work at nine.
+p2_dec_013,P2,DEC,89.12,91.18,2.07,,,On a Sunday? Who works at nine on a Sunday?
+p2_jun_013,P2,JUN,91.68,93.19,1.50,,,"People who pay rent, Theo."
+p2_dec_102,P2,DEC,93.69,95.87,2.18,,,Rent is a scam. I've been saying it for years.
+p2_jun_102,P2,JUN,96.37,98.76,2.39,,,"You live with your aunt, Theo. You don't pay rent."
+p2_dec_103,P2,DEC,99.26,102.09,2.83,,,I pay in emotional support. She says I'm a delight.
+p2_jun_103,P2,JUN,102.59,105.23,2.64,,,She says that because you fixed her television once.
+p2_dec_104,P2,DEC,105.73,108.70,2.98,,,Twice. The second time it stayed fixed for a whole week.
+p2_jun_104,P2,JUN,109.20,110.61,1.41,,,And then it started smoking.
+p2_dec_105,P2,DEC,111.11,114.16,3.05,,,A little smoke. Barely smoke. More of a glow.
+p2_jun_105,P2,JUN,114.66,116.38,1.72,,,Your whole life is more of a glow.
+p2_dec_106,P2,DEC,116.88,120.05,3.17,,,"Thank you. Anyway, nobody should have to work on a Sunday."
+p2_jun_014,P2,JUN,120.55,123.69,3.14,,,Someone has to. So what's the timing this time?
+p2_dec_014,P2,DEC,125.00,128.21,3.21,125.00,lure:when,It went in at midnight. On the dot. Right when the song switched over.
+p2_jun_015,P2,JUN,128.71,132.75,4.04,,,Midnight. You weren't even here at midnight. You texted me from the subway.
+p2_dec_015,P2,DEC,133.25,134.26,1.01,,,I was close to here.
+p2_jun_016,P2,JUN,134.76,138.32,3.56,,,Close to here is not here. Close to here is a sandwich shop.
+p2_dec_016,P2,DEC,138.82,139.99,1.16,,,It was a very good sandwich.
+p2_jun_017,P2,JUN,140.49,143.84,3.35,,,I'm sure it was. Can you see the DJ booth from where we're standing?
+p2_dec_017,P2,DEC,144.34,147.25,2.91,,,Kind of. Through the arch. It's all red lights in there.
+p2_jun_018,P2,JUN,147.75,149.33,1.58,,,So you can't actually see it.
+p2_dec_018,P2,DEC,149.83,151.32,1.49,,,I can see enough. Trust me.
+p2_jun_019,P2,JUN,151.82,155.08,3.27,,,I have never once trusted you. That's why we're friends.
+p2_dec_019,P2,DEC,155.58,158.23,2.65,,,That's beautiful. That's going in my speech at your wedding.
+p2_jun_020,P2,JUN,158.73,160.49,1.76,,,You are not giving a speech at my wedding.
+p2_dec_107,P2,DEC,160.99,164.22,3.23,,,I've already written the opening. It starts with a joke about your cousin.
+p2_jun_106,P2,JUN,164.72,167.48,2.76,,,Leave Dana out of this. Dana has suffered enough.
+p2_dec_108,P2,DEC,167.98,170.74,2.76,,,Dana would love it. Dana laughs at everything.
+p2_jun_107,P2,JUN,171.24,173.96,2.72,,,"Dana laughed at a funeral, Theo. That's not a compliment."
+p2_dec_109,P2,DEC,174.46,175.69,1.23,,,It was a very funny funeral.
+p2_jun_108,P2,JUN,176.19,179.57,3.38,,,"It was not. Okay, hold on, stop talking for a second."
+p2_jun_021,P2,JUN,182.00,185.74,3.73,182.00,breakthrough,"Wait. Don't look now, but I think there's a detective walking around this room."
+p2_dec_020,P2,DEC,186.24,186.71,0.47,,,Where?
+p2_jun_022,P2,JUN,187.21,190.31,3.10,,,I said don't look! Oh my god. You're the worst.
+p2_dec_021,P2,DEC,190.81,191.85,1.04,,,I didn't see anybody.
+p2_jun_023,P2,JUN,192.35,194.94,2.60,,,Because you looked like a meerkat. Just drink your drink.
+p2_dec_022,P2,DEC,195.44,197.79,2.35,,,Fine. But you want to know what makes it obvious?
+p2_jun_024,P2,JUN,198.29,199.66,1.37,,,"I really don't, but go on."
+p2_dec_023,P2,DEC,200.16,203.78,3.62,,,"Okay, so picture it. Big, shiny, and totally impossible to ignore."
+p2_jun_025,P2,JUN,204.28,205.82,1.54,,,You're describing yourself again.
+p2_dec_110,P2,DEC,206.32,208.57,2.25,,,Very funny. I'm being serious for once in my life.
+p2_jun_109,P2,JUN,209.07,211.31,2.24,,,Mark the date. Somebody get a calendar.
+p2_dec_111,P2,DEC,211.81,212.73,0.93,,,You want to hear it or not?
+p2_jun_110,P2,JUN,213.23,216.65,3.42,,,"Fine. Big, shiny, impossible to ignore. Go on."
+p2_dec_024,P2,DEC,220.00,222.98,2.98,220.00,lure:colour,It's red. A bright red case. You could not miss it.
+p2_jun_026,P2,JUN,223.48,227.44,3.95,,,"If it's bright red and sitting in the DJ booth, why hasn't anybody noticed it?"
+p2_dec_025,P2,DEC,227.94,231.53,3.60,,,Because it's dark in there. And the lights are red too. It blends in.
+p2_jun_027,P2,JUN,232.03,234.20,2.17,,,"So it's obvious, and it also blends in."
+p2_dec_026,P2,DEC,234.70,236.12,1.43,,,It's a nuanced situation.
+p2_jun_028,P2,JUN,236.62,239.97,3.34,,,It's a nuanced situation. I'm putting that on your tombstone.
+p2_dec_027,P2,DEC,240.47,241.89,1.43,,,Can we talk about something else?
+p2_jun_029,P2,JUN,242.39,244.99,2.60,,,You brought it up! You brought it up three times!
+p2_dec_028,P2,DEC,245.49,247.06,1.57,,,Fine. What do you want to talk about?
+p2_jun_030,P2,JUN,247.56,251.29,3.73,,,Literally anything. Your sister's wedding. Your terrible new haircut.
+p2_dec_029,P2,DEC,251.79,252.72,0.93,,,My haircut is great.
+p2_jun_031,P2,JUN,253.22,255.32,2.10,,,Your haircut looks like it lost an argument.
+p2_dec_030,P2,DEC,255.82,258.23,2.41,,,My barber said it's very fashionable in Berlin.
+p2_jun_032,P2,JUN,258.73,260.53,1.80,,,Your barber has never been to Berlin.
+p2_dec_031,P2,DEC,261.03,263.67,2.65,,,He's been to the airport. That's basically Berlin.
+p2_jun_033,P2,JUN,264.17,266.05,1.88,,,"That is so far from Berlin, Theo."
+p2_dec_112,P2,DEC,266.55,268.32,1.77,,,I'm going to Berlin one day. You'll see.
+p2_jun_111,P2,JUN,268.82,271.59,2.78,,,You got lost in the airport parking lot. Twice.
+p2_dec_113,P2,DEC,272.09,274.70,2.61,,,That lot is designed to confuse people. It's a known problem.
+p2_jun_112,P2,JUN,275.20,276.66,1.46,,,Known by who? By you?
+p2_dec_114,P2,DEC,277.16,278.54,1.37,,,By me and a guy I met in the lot.
+p2_jun_113,P2,JUN,279.04,282.35,3.31,,,Of course. Another guy. You collect guys like stamps.
+p2_dec_115,P2,DEC,282.85,285.04,2.19,,,My guys are reliable. My guys come through.
+p2_jun_114,P2,JUN,285.54,287.95,2.41,,,Your guys told you a sandwich shop was here.
+p2_jun_115,P2,JUN,288.30,291.02,2.72,,,Ha! I can't. I genuinely can't with you.
+p2_dec_032,P2,DEC,293.00,295.11,2.11,293.00,lure:where,"Laugh now. When they open that booth, I'm right."
+p2_jun_034,P2,JUN,295.61,297.87,2.26,,loop-seam,Get me another drink. And no more theories.
+p3_reg_001,P3,REG,0.00,7.06,7.06,,loop-seam,"Rosa. Rosa, my love. Another one of these, whenever you get a second."
+p3_bar_001,P3,BAR,8.00,14.27,6.27,8.00,decode:when,"Frank, I rang the bell for last call at half past one. You heard it. You complained about it."
+p3_reg_002,P3,REG,14.77,17.41,2.64,,,"I complained about the bell, not about the drink."
+p3_bar_002,P3,BAR,17.91,21.41,3.50,,,You get water now. Water is free and it's good for you.
+p3_reg_003,P3,REG,21.91,26.22,4.31,,,Water. Thirty years I've been coming here and I get water.
+p3_bar_003,P3,BAR,26.72,29.29,2.57,,,Thirty years and you still haven't learned when we close.
+p3_reg_004,P3,REG,29.79,35.32,5.53,,,I've learned. I just choose to forget. It's a lifestyle.
+p3_bar_004,P3,BAR,35.82,38.15,2.33,,,It's a lifestyle that ends with water.
+p3_reg_005,P3,REG,38.65,47.35,8.70,,,"Fine. Fine. Hey, is Marco around? He owes me ten bucks from the hockey game."
+p3_bar_005,P3,BAR,47.85,51.16,3.31,,,You bet on hockey with Marco? He doesn't even watch hockey.
+p3_reg_006,P3,REG,51.66,53.43,1.77,,,That's why I bet with him.
+p3_bar_006,P3,BAR,53.93,55.93,2.01,,,That's the saddest strategy I've ever heard.
+p3_reg_007,P3,REG,56.43,60.40,3.97,,,"It's worked twice. Two for two, Rosa."
+p3_bar_101,P3,BAR,60.90,63.74,2.84,,,"Two for two, and you still owe the jukebox a dollar."
+p3_reg_101,P3,REG,64.24,68.12,3.88,,,That jukebox ate my quarter. We're even.
+p3_reg_008,P3,REG,70.00,74.93,4.93,70.00,lure:where,I saw him over at the coat check earlier. Should I go bother him there?
+p3_reg_009,P3,REG,75.28,77.54,2.26,,,He's got his own little window and everything.
+p3_bar_102,P3,BAR,78.04,80.21,2.17,,,Frank. Listen to me for one second.
+p3_bar_007,P3,BAR,82.00,87.64,5.64,82.00,decode:where,That's Marcus. Marcus does coat check. Marco is covering the stockroom by the fire exit tonight.
+p3_reg_010,P3,REG,88.14,92.69,4.54,,,"Marco, Marcus. Who names two people Marco and Marcus?"
+p3_bar_008,P3,BAR,93.19,95.82,2.63,,,"Their parents, Frank. Separately."
+p3_reg_011,P3,REG,96.32,100.01,3.69,,,Why's Marco in the stockroom? He's a floor guy.
+p3_bar_009,P3,BAR,100.51,105.48,4.97,,,"Dev called in sick, so Marco's been back there since ten, doing inventory."
+p3_reg_012,P3,REG,105.98,110.03,4.05,,,Inventory on a Saturday night. That's a punishment.
+p3_bar_010,P3,BAR,110.53,113.32,2.78,,,That's a Saturday night. Everybody's being punished.
+p3_reg_013,P3,REG,113.82,118.95,5.14,,,"You know what you need in here? A clock. A big one, over the mirror."
+p3_bar_011,P3,BAR,119.45,120.67,1.21,,,So you can argue with it?
+p3_reg_014,P3,REG,121.17,124.07,2.91,,,So I can argue with something that isn't you.
+p3_bar_012,P3,BAR,124.57,126.09,1.51,,,"There's a clock on your phone, Frank."
+p3_reg_015,P3,REG,126.59,130.02,3.44,,,My phone's dead. My phone's always dead.
+p3_bar_013,P3,BAR,130.52,132.93,2.40,,,Because you use it as a flashlight to read the menu.
+p3_bar_014,P3,BAR,133.28,137.34,4.06,,,You should charge it. There's a plug right behind the ice machine.
+p3_reg_016,P3,REG,137.84,143.05,5.22,,,I don't trust that plug. That plug sparked at me once.
+p3_bar_015,P3,BAR,143.55,145.81,2.26,,,It sparked at you because you put a fork in it.
+p3_reg_017,P3,REG,146.31,147.38,1.07,,,I was cleaning it.
+p3_bar_016,P3,BAR,147.88,148.60,0.72,,,With a fork.
+p3_reg_102,P3,REG,149.10,151.99,2.89,,,A clean fork. I'm not an animal.
+p3_bar_103,P3,BAR,152.49,154.76,2.28,,,"You licked the ketchup off it first, Frank."
+p3_reg_103,P3,REG,155.26,159.62,4.36,,,"Waste not, want not. My mother taught me that."
+p3_bar_104,P3,BAR,160.12,161.97,1.86,,,Your mother would be ashamed of that fork.
+p3_reg_018,P3,REG,162.47,166.57,4.10,,,Anyway. What time is it now? Roughly.
+p3_bar_017,P3,BAR,167.07,171.25,4.18,,,"Late enough. And I'll tell you again, so you can't say I didn't."
+p3_bar_018,P3,BAR,172.00,177.09,5.09,172.00,decode:when,Last call was one thirty. One. Thirty. It's on the board behind me.
+p3_reg_019,P3,REG,177.59,179.66,2.06,,,That board's been wrong before.
+p3_bar_019,P3,BAR,180.16,183.39,3.23,,,That board has never been wrong. You've been wrong about the board.
+p3_reg_020,P3,REG,183.89,189.39,5.50,,,"All right. All right. Water. With a lemon in it, at least."
+p3_bar_020,P3,BAR,189.89,192.79,2.90,,,"With a lemon. Look at you, living dangerously."
+p3_reg_021,P3,REG,193.29,198.57,5.29,,,"And if Marco shows his face, you tell him I'm waiting for my ten bucks."
+p3_bar_021,P3,BAR,199.07,201.01,1.93,,,He won't come out here. He can't.
+p3_reg_022,P3,REG,201.51,205.47,3.96,,,"Can't? What, is he in trouble?"
+p3_bar_022,P3,BAR,205.97,209.74,3.77,,,"No, he's working. Some of us do that on a Saturday."
+p3_reg_023,P3,REG,210.24,214.33,4.09,,,I worked forty years of Saturdays. I've earned this stool.
+p3_bar_023,P3,BAR,214.83,217.40,2.57,,,You have. You've also earned a cushion.
+p3_reg_024,P3,REG,217.90,221.26,3.35,,,Don't you dare give me a cushion. People would talk.
+p3_bar_024,P3,BAR,221.76,223.25,1.49,,,"People already talk, Frank."
+p3_reg_104,P3,REG,223.75,228.51,4.76,,,Let them talk. I've got nothing to hide. Except my tab.
+p3_bar_105,P3,BAR,229.01,230.42,1.41,,,"Your tab is famous, Frank."
+p3_bar_025,P3,BAR,232.00,238.04,6.04,232.00,decode:where,"If you want Marco, go knock on the stockroom door, the one by the fire exit. He's back there till close."
+p3_reg_025,P3,REG,238.54,243.12,4.58,,,I'm not walking all the way over there. My knees are older than this building.
+p3_bar_026,P3,BAR,243.62,246.26,2.64,,,Then you can wait. He'll come out eventually.
+p3_reg_026,P3,REG,246.76,248.05,1.29,,,"Busy tonight, isn't it."
+p3_bar_027,P3,BAR,248.55,250.35,1.80,,,It's always busy when the DJ's good.
+p3_reg_027,P3,REG,250.85,253.92,3.07,,,Is he good? All I hear is the thumping.
+p3_bar_028,P3,BAR,254.42,256.38,1.97,,,"That's what good sounds like from here, Frank."
+p3_reg_028,P3,REG,256.88,259.45,2.57,,,In my day the music had words in it.
+p3_bar_029,P3,BAR,259.95,262.32,2.37,,,In your day the music came out of a gramophone.
+p3_reg_029,P3,REG,262.82,265.57,2.74,,,Ha. You're lucky I like you.
+p3_bar_030,P3,BAR,266.07,268.98,2.91,,,Everybody likes me. I'm the one with the drinks.
+p3_reg_030,P3,REG,269.48,272.63,3.15,,,And the water. Don't forget the water.
+p3_bar_031,P3,BAR,273.13,275.65,2.52,,,Nobody forgets the water. You won't let them.
+p3_reg_105,P3,REG,276.15,279.84,3.69,,,I'll let them. One day I'll let them all forget.
+p3_bar_106,P3,BAR,280.34,282.73,2.39,,,That's very poetic for a man drinking water.
+p3_reg_106,P3,REG,283.23,288.11,4.88,,,Water with lemon. Don't take the lemon away from me.
+p3_bar_107,P3,BAR,288.61,289.99,1.38,,,Nobody's taking your lemon.
+p3_reg_107,P3,REG,290.49,294.26,3.78,,,And I still tip you. Every single time.
+p3_bar_032,P3,BAR,294.76,296.92,2.16,,loop-seam,I'm lucky you tip. Drink your water.
+p4_coa_001,P4,COA,0.00,3.44,3.44,,loop-seam,"Dre, can you hold the line for one minute? I am drowning in coats over here."
+p4_bnc_001,P4,BNC,3.94,7.52,3.59,,,I can hold the line all night. That's literally the job.
+p4_coa_002,P4,COA,8.02,11.83,3.81,,,Marcus went on break twenty minutes ago and left me alone with all of this.
+p4_bnc_002,P4,BNC,12.33,15.51,3.18,,,Marcus takes the longest breaks in the history of breaks.
+p4_coa_003,P4,COA,16.02,19.57,3.55,,,"He says he's checking on his car. Every night, he's checking on his car."
+p4_bnc_003,P4,BNC,20.07,21.40,1.33,,,He doesn't have a car.
+p4_coa_004,P4,COA,21.90,24.80,2.90,,,He has a bike. He locks it to the same pole every night.
+p4_bnc_004,P4,BNC,25.30,28.37,3.06,,,Then he's checking on the pole. Very important pole.
+p4_coa_005,P4,COA,28.87,32.07,3.21,,,"I'm going to start checking on a pole. Twenty minutes, twice a night."
+p4_bnc_101,P4,BNC,32.57,36.43,3.85,,,You'd be bored in five minutes. Poles are not exciting.
+p4_coa_101,P4,COA,36.93,38.83,1.90,,,"Neither are coats, and here I am, surrounded."
+p4_bnc_102,P4,BNC,39.33,41.42,2.09,,,Fair. You win that one.
+p4_coa_102,P4,COA,41.92,45.03,3.11,,,"I always win. Nobody notices, but I always win."
+p4_bnc_103,P4,BNC,45.53,49.15,3.62,,,I notice. I notice everything from this rope.
+p4_coa_006,P4,COA,49.65,53.87,4.22,,,I know! Did you see the guy who tried to get in with a wristband drawn on in marker?
+p4_bnc_005,P4,BNC,57.80,63.99,6.19,57.80,lure:colour,"That's last weekend's trick. Last weekend VIP was red, and half the city had a red pen."
+p4_coa_007,P4,COA,64.49,65.83,1.35,,,People are so committed.
+p4_bnc_006,P4,BNC,66.33,71.11,4.77,,,People are committed to not paying the cover. That's the one thing they commit to.
+p4_coa_008,P4,COA,71.61,75.14,3.53,,,"Okay, quick, before the next group. What am I looking for tonight?"
+p4_bnc_007,P4,BNC,75.64,78.24,2.60,,,"Look at the wrist, not the face. Faces lie."
+p4_coa_009,P4,COA,78.74,80.49,1.76,,,"Wrists lie too, apparently."
+p4_bnc_008,P4,BNC,80.99,84.66,3.66,,,"Wrists lie badly. You look for the plastic, the little snap at the end."
+p4_coa_010,P4,COA,85.16,88.75,3.59,,,The snap. Okay. Real ones snap. Fake ones are ink.
+p4_bnc_009,P4,BNC,89.25,93.70,4.45,,,And fake ones smudge when they sweat. Which they do. A lot.
+p4_coa_011,P4,COA,94.20,95.83,1.63,,,"Thank you for that image, Dre."
+p4_bnc_105,P4,BNC,96.33,99.34,3.01,,,You asked. Sweaty wrists are part of the job.
+p4_coa_103,P4,COA,99.84,103.32,3.48,,,I did not ask about sweaty wrists. I asked what to look for.
+p4_bnc_106,P4,BNC,103.82,107.45,3.63,,,"Right. Right. Okay. Here it is, then. Listen closely."
+p4_bnc_010,P4,BNC,110.00,116.60,6.60,110.00,decode:colour,"Tonight VIP is blue. Blue band, you go past the rope. Anything else, you wait with everybody."
+p4_coa_012,P4,COA,117.10,119.56,2.47,,,Blue. Got it. And the regular ones?
+p4_bnc_011,P4,BNC,120.06,125.19,5.12,,,"Hang on. Sir. Sir, step back behind the line, please. Thank you."
+p4_coa_013,P4,COA,125.69,126.80,1.12,,,Was he trying to sneak in?
+p4_bnc_012,P4,BNC,127.30,131.61,4.31,,,He was trying to sneak out with a glass. Glasses stay inside.
+p4_coa_014,P4,COA,132.11,135.08,2.97,,,People steal the glasses? They're not even nice glasses.
+p4_bnc_013,P4,BNC,135.58,140.23,4.65,,,People steal everything. Last month someone tried to leave with a bar stool.
+p4_coa_015,P4,COA,140.73,141.84,1.11,,,How do you hide a bar stool?
+p4_bnc_014,P4,BNC,142.34,144.57,2.23,,,You don't. That was the problem.
+p4_coa_104,P4,COA,145.07,145.90,0.82,,,Did he get far?
+p4_bnc_107,P4,BNC,146.40,151.69,5.29,,,Halfway down the block. On foot. With a stool on his head.
+p4_bnc_108,P4,BNC,152.04,154.13,2.09,,,Nobody stopped laughing for an hour.
+p4_coa_016,P4,COA,154.63,157.60,2.97,,,"Sorry, sorry, you were saying. What about the regular ones?"
+p4_bnc_015,P4,BNC,160.00,165.81,5.80,160.00,lure:colour,Green is general admission. Green gets you the dance floor and the lounge. That's it.
+p4_coa_017,P4,COA,166.31,169.09,2.79,,,"Green, dance floor. Blue, rope. I can do this."
+p4_bnc_016,P4,BNC,169.59,171.73,2.14,,,You can absolutely do this.
+p4_coa_018,P4,COA,172.23,173.85,1.62,,,I cannot do this. Look at this pile.
+p4_bnc_017,P4,BNC,174.35,177.68,3.33,,,It's always like this at the end of the night. Always.
+p4_coa_019,P4,COA,178.18,181.24,3.06,,,Why does every single person wear the same black jacket?
+p4_bnc_018,P4,BNC,181.74,184.54,2.79,,,Because it's a nightclub. Everybody thinks they're the only one.
+p4_coa_020,P4,COA,185.04,188.40,3.37,,,From now on I'm putting little numbered stickers on the sleeves.
+p4_bnc_019,P4,BNC,188.90,192.53,3.62,,,"Stickers. Look at you, running an actual business."
+p4_coa_021,P4,COA,193.03,195.57,2.54,,,Somebody has to. Marcus certainly isn't.
+p4_bnc_109,P4,BNC,196.07,198.08,2.01,,,He's probably still checking on that pole.
+p4_coa_105,P4,COA,198.58,200.31,1.73,,,That pole gets more attention than I do.
+p4_bnc_110,P4,BNC,200.81,202.24,1.43,,,The pole doesn't complain.
+p4_coa_106,P4,COA,202.74,204.51,1.76,,,I'm not complaining. I'm describing.
+p4_coa_022,P4,COA,208.00,212.32,4.33,208.00,decode:when,"Ever since last call at one thirty, it's been nothing but people wanting their coats back at once."
+p4_bnc_020,P4,BNC,212.82,217.00,4.18,,,Everybody leaves at the same time. Every single weekend. It's like a migration.
+p4_coa_023,P4,COA,217.50,220.57,3.06,,,A migration of people who all lost their little ticket.
+p4_bnc_021,P4,BNC,221.07,225.12,4.05,,,"Ticket's on the floor by your foot, by the way."
+p4_coa_024,P4,COA,225.62,229.66,4.04,,,Oh. Thank you. How do you see everything from over there?
+p4_bnc_022,P4,BNC,230.16,234.13,3.97,,,I see the floor. The floor is where everything ends up.
+p4_coa_025,P4,COA,234.63,236.55,1.92,,,"That's deep, Dre. That's actually really deep."
+p4_bnc_023,P4,BNC,237.05,241.09,4.04,,,Eight years on this door. You get philosophical about floors.
+p4_coa_107,P4,COA,241.59,243.74,2.16,,,Eight years. Do you ever get a night off?
+p4_bnc_111,P4,BNC,244.24,247.98,3.73,,,Christmas. And my mother's birthday. That's the deal.
+p4_coa_108,P4,COA,248.48,250.48,2.00,,,Your mother must be very proud.
+p4_bnc_112,P4,BNC,250.98,252.83,1.86,,,She thinks I work at a bank.
+p4_coa_026,P4,COA,253.33,257.53,4.19,,,Somebody just asked me if VIP was green. I said I'd ask you. Again.
+p4_bnc_024,P4,BNC,258.00,262.41,4.41,258.00,decode:colour,"Blue, Priya. Tonight it's blue. I've said it forty times."
+p4_coa_027,P4,COA,262.91,265.64,2.72,,,"Forty-one, now. I'm keeping count, so you know."
+p4_bnc_113,P4,BNC,266.14,266.89,0.76,,,Keep counting.
+p4_coa_028,P4,COA,270.00,273.15,3.15,270.00,lure:when,And the taxi company says the first cars get here at two fifteen.
+p4_bnc_025,P4,BNC,273.65,277.41,3.77,,,Two fifteen is optimistic. Tell them two thirty.
+p4_coa_029,P4,COA,277.91,280.70,2.79,,,I'm not telling them anything. They'll yell at me.
+p4_bnc_026,P4,BNC,281.20,284.37,3.17,,,Nobody yells at the coat check. You have their coats.
+p4_coa_109,P4,COA,284.87,288.14,3.27,,,They yell at the coats. I just happen to be standing behind them.
+p4_bnc_114,P4,BNC,288.64,290.30,1.66,,,Then stand a little further back.
+p4_coa_110,P4,COA,290.80,292.51,1.71,,,Any further back and I'm inside the wall.
+p4_coa_030,P4,COA,292.86,295.66,2.80,,loop-seam,That's true. That's power. I'm hiding behind the coats anyway.

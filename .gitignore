@@ -1,0 +1,40 @@
+# Unity
+game/[Ll]ibrary/
+game/[Tt]emp/
+game/[Oo]bj/
+game/[Bb]uild/
+game/[Bb]uilds/
+game/[Ll]ogs/
+game/[Uu]ser[Ss]ettings/
+game/*.csproj
+game/*.sln
+game/.vs/
+# Audio build outputs (rebuild with tools/build_stems.py)
+audio/build/
+# Python
+__pycache__/
+*.pyc
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets (API keys) - never commit
+elevenlab.env
+*.env
+.env*
+
+# Regenerated audio (python tools/build_stems.py; Unity copies audio/ into game/Assets/Audio)
+audio/stems/
+audio/dialogue/_tts_raw/
+audio/dialogue_tts_backup/
+# Private debugging files from the test Mac
+macOS log/
+# Steam Audio binaries for platforms we don't build (re-extract from SteamAudio 4.6.1 unitypackage if needed)
+game/Assets/Plugins/SteamAudio/Binaries/Android/
+game/Assets/Plugins/SteamAudio/Binaries/Android.meta
+game/Assets/Plugins/SteamAudio/Binaries/Linux/
+game/Assets/Plugins/SteamAudio/Binaries/Linux.meta
+game/Assets/Plugins/SteamAudio/Binaries/HTML5/
+game/Assets/Plugins/SteamAudio/Binaries/HTML5.meta
+game/Assets/Plugins/SteamAudio/Binaries/iOS/
+game/Assets/Plugins/SteamAudio/Binaries/iOS.meta
