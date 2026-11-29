@@ -51,7 +51,7 @@ namespace NoisyRoom
 
         IEnumerator AutoTest(string dir)
         {
-            yield return new WaitForSeconds(4f);   // first baked-reflection lookup needs a moment
+            yield return new WaitForSeconds(8f);   // first baked-reflection lookup needs a moment (longer with 20 baked sources)
             foreach (var p in TestPoints)
             {
                 Teleport(p);

@@ -9,3 +9,9 @@
 *.dylib filter=lfs diff=lfs merge=lfs -text
 game/Assets/Plugins/SteamAudio/Binaries/macOS/**/Contents/MacOS/* filter=lfs diff=lfs merge=lfs -text
 game/Assets/Acoustics/ProbeBatch_*.asset filter=lfs diff=lfs merge=lfs -text
+# 2K PBR texture sources and prepared textures, baked lightmaps / reflection probes
+art_source/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+art_source/**/*.png filter=lfs diff=lfs merge=lfs -text
+game/Assets/Art/Textures/*.jpg filter=lfs diff=lfs merge=lfs -text
+game/Assets/Art/Textures/*.png filter=lfs diff=lfs merge=lfs -text
+*.exr filter=lfs diff=lfs merge=lfs -text

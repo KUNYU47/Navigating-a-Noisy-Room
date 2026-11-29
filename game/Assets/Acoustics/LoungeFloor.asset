@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cb82a87a4954a947923856a12b49b38, type: 3}
   m_Name: LoungeFloor
   m_EditorClassIdentifier: 
-  lowFreqAbsorption: 0.18
-  midFreqAbsorption: 0.4
-  highFreqAbsorption: 0.45
-  scattering: 0.5
-  lowFreqTransmission: 0.03
-  midFreqTransmission: 0.02
+  lowFreqAbsorption: 0.09
+  midFreqAbsorption: 0.06
+  highFreqAbsorption: 0.05
+  scattering: 0.1
+  lowFreqTransmission: 0.02
+  midFreqTransmission: 0.01
   highFreqTransmission: 0.01

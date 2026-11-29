@@ -19,7 +19,7 @@ Placeholder voices made earlier with Windows text-to-speech (Microsoft David / Z
 
 ## Crowd noise (walla) and glasses
 
-All from Freesound, each page checked to show **CC0 1.0** (public domain, no attribution required; credited here anyway). Downloaded as Freesound's HQ previews. In `tools/build_ambience.py` they are high-passed, layered six deep at random offsets, alternate layers time-reversed and pitch-shifted ±4 % so no word stays intelligible, then looped to 5:00.
+All from Freesound, each page checked to show **CC0 1.0** (public domain, no attribution required; credited here anyway). Downloaded as Freesound's HQ previews. Since 2026-11-29 `tools/build_ambience.py` builds eight 5:00 loops (`amb_walla_01..08`), each from 11 high-passed layers drawn from all nine crowd recordings below: forward layers are granular-shuffled (180-450 ms grains reordered within ±1.5 s) and alternate layers time-reversed, all pitch-shifted ±4 %, so no word stays intelligible; slow ±3 dB swells, plus bursts of laughter, an occasional cheer, glass clinks and, in half the loops, one dropped glass.
 
 | Freesound ID | Title | Author | URL | Used for |
 | --- | --- | --- | --- | --- |
@@ -30,12 +30,22 @@ All from Freesound, each page checked to show **CC0 1.0** (public domain, no att
 | 445791 | Restaurant ambience V2.WAV | DDT197 | https://freesound.org/s/445791/ | walla |
 | 325195 | Drinking Glasses contact (Clink) | EpicWizard | https://freesound.org/s/325195/ | glass clinks in the walla |
 | 349691 | clink glasses.wav | Mikes-MultiMedia | https://freesound.org/s/349691/ | glass clinks in the walla |
+| 647343 | Loud party, drunk crowd.wav | ProxValor | https://freesound.org/s/647343/ | walla (added 2026-11-29) |
+| 629892 | crowd medium int restaurant bar pub busy active heavy tone walla loud | kyles | https://freesound.org/s/629892/ | walla (added 2026-11-29) |
+| 394290 | Bar Crowd in Belgrade | EpicWizard | https://freesound.org/s/394290/ | walla (added 2026-11-29) |
+| 338101 | Bar restaurant closing, chatter, glasses, walla, medium adult murmur.wav | SpliceSound | https://freesound.org/s/338101/ | walla (added 2026-11-29) |
+| 346688 | Crowd laughters & clap.wav | (deleted user 2104797) | https://freesound.org/s/346688/ | laughter bursts in the walla (added 2026-11-29) |
+| 875592 | CROWDS-LAUGHTER_ShortLaughterHysterical | zoway.sound | https://freesound.org/s/875592/ | laughter bursts in the walla (added 2026-11-29) |
+| 397434 | Crowd Cheer | FoolBoyMedia | https://freesound.org/s/397434/ | occasional cheer in the walla (added 2026-11-29) |
+| 378321 | broken_glass.wav | 13F_Panska_Tlolkova_Matilda | https://freesound.org/s/378321/ | rare dropped glass in the walla (added 2026-11-29) |
+
+The one-shots baked into the loops sit 7-13 dB under the crowd bed (measured by `tools/build_ambience.py`) and were hardly audible, so the same CC0 clips (346688, 875592 laughter; 397434 cheer; 325195, 349691 clinks; 378321 broken glass) are also cut into short variations by `tools/crowd_events.py` → `game/Assets/Resources/CrowdEvents/` and played as positional events by `CrowdEvents.cs`.
 
 Room tone (`amb_roomtone.wav`) is synthesised (filtered noise + mains hum), no third-party source.
 
 ## Textures (ambientCG, CC0)
 
-All from [ambientCG](https://ambientcg.com) by Lennart Demes, [CC0 1.0](https://docs.ambientcg.com/license/). The 1K colour maps are resized and colour-graded darker for the club by `tools/prepare_art.py` → `game/Assets/Art/Textures/`.
+All from [ambientCG](https://ambientcg.com) by Lennart Demes, [CC0 1.0](https://docs.ambientcg.com/license/). Since 2026-11-29 the **2K JPG PBR sets** are used (`https://ambientcg.com/get?file=<ID>_2K-JPG.zip`): Color, NormalGL, Roughness and AmbientOcclusion (where the set has one) are kept in `art_source/Textures/`; `tools/prepare_pbr.py` keeps the real-world colours (only a mild brightness trim), packs 1 − roughness into the albedo alpha as smoothness and writes them to `game/Assets/Art/Textures/` (2048 px for floor, walls, bar and dance room; 1024 px for furniture). The earlier 512 px graded colour maps are kept in `art_source/Textures_512/`. Same asset IDs as before:
 
 | ambientCG asset | URL | Used as |
 | --- | --- | --- |
@@ -51,7 +61,7 @@ All from [ambientCG](https://ambientcg.com) by Lennart Demes, [CC0 1.0](https://
 
 ## Characters (Kenney, CC0)
 
-[Topdown Shooter pack](https://kenney.nl/assets/top-down-shooter) by Kenney (www.kenney.nl), [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/), downloaded from the OpenGameArt mirror https://opengameart.org/content/topdown-shooter. "Stand" sprites only (idle, no animation): Man Brown (Wes), Man Blue (Theo), Man Old (Frank), Hitman 1 (Dre), Survivor 1 (player), and Woman Green recoloured four ways (Mia red, June purple, Rosa black, Priya yellow) by `tools/prepare_art.py` → `game/Assets/Art/Characters/`. Credit to Kenney is optional; given in game anyway.
+[Topdown Shooter pack](https://kenney.nl/assets/top-down-shooter) by Kenney (www.kenney.nl), [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/), downloaded from the OpenGameArt mirror https://opengameart.org/content/topdown-shooter. "Stand" sprites only (idle, no animation): Man Brown (Wes), Man Blue (Theo), Man Old (Frank), Hitman 1 (Dre), Survivor 1 (player), and Woman Green recoloured four ways (Mia red, June purple, Rosa black, Priya yellow) by `tools/prepare_art.py` → `art_source/Characters/`, copied unchanged to `game/Assets/Art/Characters/` by `tools/prepare_pbr.py`. The gray "empty crowd" figure (`filler.png`) is a silhouette of Man Brown made by `tools/prepare_pbr.py`. Credit to Kenney is optional; given in game anyway.
 
 ## Engine and audio middleware
 
@@ -59,4 +69,5 @@ All from [ambientCG](https://ambientcg.com) by Lennart Demes, [CC0 1.0](https://
 | --- | --- |
 | Unity 2022.3.62f3 (Personal) | Unity Terms of Service; shows the Unity splash screen |
 | Steam Audio 4.6.1 Unity plugin, Valve | Apache 2.0 (`game/Assets/Plugins/SteamAudio`, THIRDPARTY.md in the release zip) |
-| Fonts | Unity built-in LegacyRuntime (Arial) for labels and UI |
+| Fonts (UI) | **IBM Plex Mono** (Regular, SemiBold) and **IBM Plex Sans** (Regular), © IBM Corp., [SIL Open Font License 1.1](https://openfontlicense.org) (licence text in `game/Assets/Resources/Fonts/OFL.txt`). From https://github.com/google/fonts/tree/main/ofl/ibmplexmono and https://github.com/IBM/plex (packages/plex-sans). Bundled so the UI looks the same on Windows and Mac. **(in game)** credited on the solved screen. |
+| Fonts (world labels) | Unity built-in LegacyRuntime (Arial) for the BAR / FIRE EXIT / CASE BOARD labels in the room |

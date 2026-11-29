@@ -80,17 +80,23 @@ The dance floor is a separate 12 m × 14 m × 6 m concrete room behind the archw
 | --- | --- | --- |
 | 1. Headphone check | "Which ear?" for two tones. It must be passed to continue, and it catches swapped or missing earphones. | 0:20 |
 | 2. Briefing | Case text, then Wes's reference sample (`ref_wit_001`, `ref_wit_002`), which can be replayed. The sample holds no clue words. | 0:40 |
-| 3. Lounge | Walk with WASD or the arrow keys. The four conversations loop, starting at a random shared offset so every run differs. The notebook (Tab) replays the reference sample with the room ducked by 12 dB. | 4 to 8 min |
+| 3. Lounge | Walk with WASD or the arrow keys; you turn to face where you walk (Shift turns on the spot). The four conversations loop, starting at a random shared offset so every run differs. The notebook (Tab) replays the reference sample with the room ducked by 12 dB. A timeline along the bottom (drag, the 5 s buttons, or `,` and `.`) moves all conversations back or forward together while the player stays put. It has no markers, so it never shows where lines are. | 4 to 8 min |
 | 4. Case board | Opened at any time with E at the board by the entrance. Three questions with four options each. On submit it shows how many are right, not which ones. | 0:30 |
-| 5. Hints | At 6:00: "Wes's voice is a little rough, and he speaks slowly." At 9:00: "Wes talks about staff. The staff know where the staff are." | |
+| 5. Hints and tips | At 6:00: "Wes's voice is a little rough, and he speaks slowly." At 9:00: "Wes talks about staff. The staff know where the staff are." Any time: the Tips panel (H) has three scaffolded tracks (finding Wes, making sense of his clues, checking answers). Each reveals one step per request, from a general strategy to a narrower nudge, and none states an answer. Steps used are logged (`tip`) and shown on the solved screen. | |
 | 6. Solved | It shows the hand-off to The Getaway Route (outside this project). | |
 
 **Do not show who is talking.** No speech bubbles, mouth animation or highlights. If the screen shows who is speaking, the player can track it with their eyes and the selective-listening task disappears. Characters get only idle animations.
 
+*Exceptions, all proximity-gated (2026-11-29), so none of them helps find Wes from across the room:*
+- **Speaker bubbles when close** (pause menu, default on): a small "..." bubble (no name, no text) over a character only while they talk **and** the player stands within 2 m of them. Never on the gray filler figures.
+- **Clue alerts** (pause menu: Off / **Near** (default) / Full). *Near*: a slow-pulsing "Something worth noting" (< 1 Hz, no flashing) and a tiny "!" over the speaker while any **tagged** line plays within 3 m of the player. The tags in `script/cues.csv` cover Wes's true clues, the staff's explanations **and every decoy** (Theo's DJ booth / midnight / red, Frank's "Marcus", Dre's last-weekend red and general-admission green, Priya's 2:15 taxis, June's "detective" line), so the alert is truth-neutral: it never tells Wes apart. *Full*: in addition, only **after Wes has been correctly marked**, a screen-edge pointer to Wes while he says a clue line. **Clue alerts change the difficulty**: research sessions must record the setting (it is logged at the start of every session, `setting` row, and every alert show is logged by tag category).
+- **Marking (M)** needs the player within 2.5 m and facing the person; only "This is Wes" is checked and proximity alone never completes anything. Every mark is logged (speaker id, correct / incorrect, loop time). Wrong "This is Wes" marks on Theo, the sound-alike in the middle of the room, are research data: they show the player followed voice similarity without the finer cues (Broadbent-style filtering).
+- **Objectives** 3 ("Hear Wes's three clues") and 4 ("Find who can explain them") only exist after Wes has been marked correctly, so their ticks cannot leak who Wes is.
+
 ### Listener rules
 
 * The listener sits at head height (1.6 m) on the player sprite. Seated speakers are at 1.2 m and standing ones at 1.6 m.
-* Orientation is fixed: screen-up is "forward" and screen-left is the left ear. A listener that turns with every step is disorienting in a top-down view. A setting allows it for testing.
+* The head turns with the player. The player faces the way they walk, turning smoothly at 360° per second, and Shift turns on the spot without walking. The sprite shows the facing, and the listener uses the same yaw, so a voice the player faces is heard in front (both ears) and left and right are relative to the facing. `ListenerRig.orientation = FixedScreenUp` (or `-fixedears` on the command line) brings back the old fixed screen-up ears for A/B tests. Check it with `-facingtest`, which turns the player to four headings and checks the ear balance of a test source in front and to the right.
 * Colliders around booths, tables and the bar keep the listener at least 1.2 m from any speaker.
 
 ## 3. Platform choice and the Catalina check
@@ -171,7 +177,7 @@ Boot scene ──► Title ──► HeadphoneCheck ──► Briefing ──►
 | --- | --- |
 | `GameFlow` | State machine for the screens above. Owns the timer and hint schedule. |
 | `PlayerMover` | Top-down movement with a `CharacterController` on the X-Z plane. Collision with furniture. |
-| `ListenerRig` | Child of the player at 1.6 m. Holds the `AudioListener` and the `Steam Audio Listener`. Fixed rotation by default. |
+| `ListenerRig` | Child of the player at 1.6 m. Holds the `AudioListener` and the `Steam Audio Listener`. Turns with the player's facing (`PlayerMover.Facing`). |
 | `SceneClock` | Picks one random start offset (0 to 300 s), sets `timeSamples` on every looping source to that value and starts them all with `AudioSource.PlayScheduled(AudioSettings.dspTime + 0.2)`, so all stems stay sample-locked. |
 | `SpeakerSource` | Prefab: sprite, `AudioSource`, `Steam Audio Source`, `Steam Audio Baked Source`. One per character, plus walla and PA variants. |
 | `ReferencePlayer` | Plays `ref_wit_*` dry and centred, and ducks the room mixer group by 12 dB while it plays. |
@@ -180,7 +186,7 @@ Boot scene ──► Title ──► HeadphoneCheck ──► Briefing ──►
 | `SessionLog` | Optional, off by default, local only. Writes `sessions/<timestamp>.csv` with position every 0.5 s and every answer attempt. Useful for the PSY475 write-up. Tell players if it is on. |
 | `DebugOverlay` | Dev builds only (F1). Shows the current loop time, the lines playing now from `script/cues.csv`, and source positions. Never in the release build. |
 
-Audio mixer groups: `Dialogue`, `Walla`, `Music`, `UI`, plus a `Room` parent so the reference player can duck the room. Stem import settings: Load Type Compressed In Memory, Vorbis quality 80, Preload on.
+Audio mixer groups: `Dialogue`, `Walla`, `Music`, `UI`, plus a `Room` parent so the reference player can duck the room. The music loops are about 8 dB hotter than the voices before spatialisation (music −13.7 dBFS RMS per PA feed, two feeds; voice stems about −19 dBFS RMS while speaking), so `GameFlow.musicDb` trims every Music-group source by −8 dB by default. Players and testers can change it from −24 to 0 dB in the pause menu; each change is logged (`music_db`). The room sizes were kept: resizing the dance room would change its RT60 and need a full re-bake, while a level trim fixes the masking directly. Stem import settings: Load Type Compressed In Memory, Vorbis quality 80, Preload on.
 
 ## 6. Content pipeline
 

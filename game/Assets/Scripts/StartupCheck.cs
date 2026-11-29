@@ -57,8 +57,10 @@ namespace NoisyRoom
         void OnGUI()
         {
             if (problem == null) return;
-            if (style == null) style = new GUIStyle(GUI.skin.box) { fontSize = 18, wordWrap = true, alignment = TextAnchor.MiddleLeft };
-            GUI.Box(new Rect(40, 40, Screen.width - 80, Screen.height - 80), problem, style);
+            Ui.Canvas();
+            GUI.depth = -50;
+            if (style == null) style = new GUIStyle(RetroStyle.Box) { fontSize = RetroStyle.Emph, wordWrap = true, alignment = TextAnchor.MiddleLeft, padding = new RectOffset(24, 24, 24, 24) };
+            GUI.Box(new Rect(40, 40, Ui.W - 80, Ui.H - 80), problem, style);
         }
     }
 }
