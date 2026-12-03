@@ -15,6 +15,8 @@ Get the zip for your computer from the [Releases page](../../releases). **Headph
 xattr -dr com.apple.quarantine "/path/to/Navigating a Noisy Room.app"
 ```
 
+The version 3.1 source code is on the [noisy-room-v3 branch](../../tree/noisy-room-v3). The code on main is the older v3.
+
 ## How to play
 
 Pass the headphone check, listen to Wes's voice, then enter the lounge. Walk up to people, face them and listen. Mark Wes, follow his clues, and answer on the case board by the entrance. At the end, a recap shows where each clue was said.
