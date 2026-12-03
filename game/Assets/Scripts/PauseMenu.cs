@@ -44,6 +44,12 @@ namespace NoisyRoom
             int di = System.Array.IndexOf(Ducks, Settings.DuckDb); if (di < 0) di = 1;
             int ndi = GUILayout.SelectionGrid(di, new[] { "0 dB", "-6 dB", "-12 dB" }, 3, RetroStyle.Choice, GUILayout.Height(RetroStyle.ButtonH), GUILayout.Width(w));
             if (ndi != di) { Settings.DuckDb = Ducks[ndi]; SessionLog.Event("duck_db", $"{Ducks[ndi]:F0}"); }
+            GUILayout.Space(RetroStyle.Gap);
+            if (GUILayout.Button("Reset sound to defaults", RetroStyle.ButtonSmall, GUILayout.Width(300), GUILayout.Height(RetroStyle.ButtonH)))
+            {
+                Settings.ResetSound(); AudioListener.volume = Settings.MasterVolume; flow.MusicDb = Settings.MusicDb;
+                SessionLog.Event("sound", "reset to defaults");
+            }
             GUILayout.Space(RetroStyle.S3);
 
             GUILayout.Label("Screen", RetroStyle.Heading2);
@@ -78,6 +84,7 @@ namespace NoisyRoom
             if (GUILayout.Button("Quit", RetroStyle.Button, GUILayout.Height(RetroStyle.ButtonH))) { Settings.Save(); Application.Quit(); }
             GUILayout.EndHorizontal();
             GUILayout.EndArea();
+            Ui.EatMouse(r);
         }
     }
 }

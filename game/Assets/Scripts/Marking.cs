@@ -92,6 +92,7 @@ namespace NoisyRoom
             if (flow == null || flow.state != GameFlow.State.Lounge) return;
             Ui.Canvas();
             GUI.depth = 5;
+            if (Ui.Open == Ui.Overlay.Help) return;   // the help list is drawn behind this component
             if (ring == null) ring = MakeRing();
             // personal tags above people
             foreach (var kv in Marks)
@@ -114,7 +115,7 @@ namespace NoisyRoom
                     GUI.DrawTexture(new Rect(p.Value.x - px, p.Value.y - px, 2 * px, 2 * px), ring);
                     GUI.color = old;
                 }
-                GUI.Box(new Rect(Ui.PlayCX - 150, Ui.H - Ui.BottomBar - 56, 300, 38), "M: mark this person", RetroStyle.Box);
+                RetroStyle.KeyPrompt(new Rect(Ui.PlayCX - 150, Ui.H - Ui.BottomBar - 56, 300, 38), RetroStyle.Box, "M", "mark this person");
             }
             if (Ui.Open == Ui.Overlay.MarkMenu && menuFor != null) DrawMenu();
         }
@@ -136,6 +137,7 @@ namespace NoisyRoom
             GUILayout.FlexibleSpace();
             if (GUILayout.Button("Cancel (M / Esc)", RetroStyle.Button, GUILayout.Height(40))) Close();
             GUILayout.EndArea();
+            Ui.EatMouse(r);
             if (pick != null) { Apply(menuFor, pick.Value); Close(); }
         }
 

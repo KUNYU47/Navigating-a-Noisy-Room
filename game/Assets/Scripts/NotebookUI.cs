@@ -35,7 +35,8 @@ namespace NoisyRoom
             if (flow.Hint1Shown) GUILayout.Label("Hint: " + GameFlow.Hint1, RetroStyle.Paragraph);
             if (flow.Hint2Shown) GUILayout.Label("Hint: " + GameFlow.Hint2, RetroStyle.Paragraph);
             GUILayout.Space(RetroStyle.S3);
-            GUILayout.Label($"Your notes ({Notes.Lines.Count}) - edit them in the left panel (N to type). Click a time to jump there.", RetroStyle.Small);
+            GUILayout.Label($"Your notes ({Notes.Lines.Count}) - edit them in the left panel. Click a time to jump there.", RetroStyle.Small);
+            RetroStyle.KeyRow("N", "type a note", 0, RetroStyle.Small);
             scroll = GUILayout.BeginScrollView(scroll, GUILayout.ExpandHeight(true));
             foreach (var l in Notes.Lines)
             {
@@ -51,6 +52,7 @@ namespace NoisyRoom
             if (GUILayout.Button("Close (Tab)", RetroStyle.Button, GUILayout.Height(RetroStyle.ButtonH))) flow.CloseOverlay();
             GUILayout.EndHorizontal();
             GUILayout.EndArea();
+            Ui.EatMouse(r);
         }
     }
 }

@@ -24,7 +24,8 @@ MAC_README = """Navigating a Noisy Room (macOS, unsigned test build, macOS 10.15
 
 1. Unzip and move "Navigating a Noisy Room.app" where you want it (e.g. Desktop).
 2. First launch only: right-click the app > Open > Open (it is not signed by Apple).
-3. Use headphones. WASD / arrow keys move, F1 shows the dev overlay, Esc quits.
+   If macOS still blocks it: System Settings > Privacy & Security > Open Anyway.
+3. Use headphones. WASD / arrow keys move, ? lists the controls, Esc pauses.
 
 If the game shows a grey "Steam Audio did not start" box, quit it and run in Terminal
 (in the folder that holds the app):

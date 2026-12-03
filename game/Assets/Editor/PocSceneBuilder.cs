@@ -49,6 +49,11 @@ namespace NoisyRoom.EditorTools
         static readonly Vector2[] WallaExtra = { new Vector2(11.3f, 3.4f), new Vector2(11.6f, 6.6f), new Vector2(4.2f, 6.6f), new Vector2(2.2f, 8.8f), new Vector2(15.1f, 1.8f), new Vector2(15.1f, 7.6f), new Vector2(1.35f, 5.0f) };
         static readonly float[] WallaExtraOffset = { 37f, 83f, 131f, 173f, 211f, 251f, 289f };
         const float WallaVolume = 0.35f, WallaExtraVolume = 0.28f;
+        // Dance-floor crowd: louder and denser than the lounge's. Direct sound only (no baked reflections, so the
+        // existing bake stays valid); the party wall muffles it and the archway lets it through.
+        static readonly Vector2[] DanceCrowd = { new Vector2(-1.6f, 1.0f), new Vector2(-2.0f, 5.0f), new Vector2(-1.6f, 9.0f), new Vector2(-5.0f, 2.6f), new Vector2(-5.0f, 7.4f), new Vector2(-8.4f, 0.6f), new Vector2(-8.4f, 5.0f), new Vector2(-8.4f, 9.4f) };
+        static readonly float[] DanceOffset = { 19f, 61f, 103f, 149f, 191f, 233f, 271f, 11f };
+        const float DanceVolume = 1.0f;
         internal const int WallaClips = 8;   // distinct crowd loops (tools/build_ambience.py)
 
         static readonly Vector2[] HighTops = { new Vector2(6.2f, 3.3f), new Vector2(13.2f, 2.4f) };
@@ -333,6 +338,8 @@ namespace NoisyRoom.EditorTools
                 offsets.Add(extra ? WallaExtraOffset[i - Walla.Length] : 0f);
             }
 
+            foreach (var (src, offset) in AddDanceCrowd(n => AudioMixerGroupOrNull(n))) { allSources.Add(src); offsets.Add(offset); }
+
             // ---------------- Filler figures ----------------
             // Gray, featureless, half-transparent silhouettes at the empty seats so the pub looks full
             // while showing they are not people to listen to. No colliders, no audio, no animation.
@@ -442,6 +449,35 @@ namespace NoisyRoom.EditorTools
         }
 
 #if STEAMAUDIO_ENABLED
+        /// Builds the "DanceCrowd" emitters (also used by PocPatch on the existing scene).
+        internal static List<(AudioSource src, float offset)> AddDanceCrowd(System.Func<string, UnityEngine.Audio.AudioMixerGroup> group)
+        {
+            AudioMixerGroupOrNull = group;
+            var list = new List<(AudioSource, float)>();
+            var root = new GameObject("DanceCrowd");
+            for (int i = 0; i < DanceCrowd.Length; i++)
+            {
+                var go = new GameObject($"Walla_Dance_{i + 1:00}");
+                go.transform.SetParent(root.transform);
+                go.transform.position = P(DanceCrowd[i].x, DanceCrowd[i].y, 1.5f);
+                var src = AddSource(go, $"Assets/Audio/Ambience/amb_walla_{(i + 3) % WallaClips + 1:00}.wav", DanceVolume, "Walla");
+                var sas = go.AddComponent<SteamAudioSource>();
+                sas.distanceAttenuation = true;
+                sas.distanceAttenuationInput = DistanceAttenuationInput.PhysicsBased;
+                sas.airAbsorption = true;
+                sas.occlusion = true;
+                sas.occlusionType = OcclusionType.Volumetric;
+                sas.occlusionRadius = 0.7f;
+                sas.occlusionSamples = 16;
+                sas.transmission = true;
+                sas.transmissionType = TransmissionType.FrequencyDependent;
+                sas.maxTransmissionSurfaces = 1;
+                sas.reflections = false;
+                list.Add((src, DanceOffset[i]));
+            }
+            return list;
+        }
+
         static void VoiceSettings(SteamAudioSource sas)
         {
             sas.directBinaural = true;

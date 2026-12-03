@@ -88,6 +88,7 @@ namespace NoisyRoom
             if (flow == null || flow.state != GameFlow.State.Lounge) return;
             Ui.Canvas();
             GUI.depth = 6;
+            if (Ui.Open == Ui.Overlay.Help) return;   // the help list is drawn behind this component
             var old = GUI.color;
             foreach (var kv in alpha)
             {
@@ -102,7 +103,7 @@ namespace NoisyRoom
             {
                 float pulse = 0.75f + 0.25f * Mathf.Sin(Time.unscaledTime * Mathf.PI * 1.6f);   // 0.8 Hz, gentle
                 GUI.color = new Color(1, 1, 1, nearAlpha * pulse);
-                GUI.Box(new Rect(Ui.PlayCX - 220, Ui.TopBar + 6, 440, 40), "!  Something worth noting  (N: note)", RetroStyle.Alert);
+                RetroStyle.KeyPrompt(new Rect(Ui.PlayCX - 220, Ui.TopBar + 6, 440, 40), RetroStyle.Alert, "N", "note", "!  Something worth noting");
                 if (NearAlertSpeaker != null && SpeechTimeline.Speakers.TryGetValue(NearAlertSpeaker, out var tr))
                 {
                     var p = Ui.WorldToCanvas(tr.position + new Vector3(-0.35f, 0, 0.45f));

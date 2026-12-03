@@ -12,7 +12,8 @@ namespace NoisyRoom
         GameFlow flow;
         bool scrubbing; float scrubValue;
         Texture2D tick;
-        GUIStyle right;
+        GUIStyle word;
+        float[] topWidths; float topWidth;
         void Awake() => flow = GetComponent<GameFlow>();
 
         void Update()
@@ -25,16 +26,42 @@ namespace NoisyRoom
             if (flow == null || flow.state != GameFlow.State.Lounge) return;
             Ui.Canvas();
             GUI.depth = 7;
-            if (right == null) { right = new GUIStyle(RetroStyle.Small) { alignment = TextAnchor.UpperRight, wordWrap = false }; }
             float lt = flow.LoungeTime;
-            GUI.Label(new Rect(Ui.PanelWidth, 10, Ui.W - Ui.PanelWidth - 16, 26),
-                      $"Tab notebook   M mark   N note   H tips   ? keys   Esc pause    {(int)(lt / 60),2}:{(int)(lt % 60):00}", right);
-            if (!string.IsNullOrEmpty(Ui.ToastText) && Time.unscaledTime < Ui.ToastUntil)
-                GUI.Box(new Rect(Ui.PlayCX - 360, Ui.TopBar + 52, 720, 56), Ui.ToastText, RetroStyle.Box);
+            TopLine(lt);
             if (Ui.Open == Ui.Overlay.None && flow.Board.Near())
-                GUI.Box(new Rect(Ui.PlayCX - 170, Ui.H - Ui.BottomBar - 100, 340, RetroStyle.ButtonH), "Press E to open the case board", RetroStyle.Box);
+                RetroStyle.KeyPrompt(new Rect(Ui.PlayCX - 170, Ui.H - Ui.BottomBar - 100, 340, RetroStyle.ButtonH), RetroStyle.Box, "E", "open the case board");
             if (Ui.Open != Ui.Overlay.Pause && Ui.Open != Ui.Overlay.Board) Timeline();
             if (Ui.Open == Ui.Overlay.Help) Help();
+        }
+
+        static readonly (string key, string what)[] Top =
+        {
+            ("R", "Wes's voice"), ("Tab", "notebook"), ("M", "mark"), ("N", "note"), ("H", "tips"), ("?", "keys"), ("Esc", "pause"),
+        };
+
+        /// The key line: a small keycap and its word for each shortcut, then the lounge time (right aligned).
+        void TopLine(float lt)
+        {
+            const float gap = 14, y = 8, timeW = 50;
+            if (word == null)
+            {
+                word = new GUIStyle(RetroStyle.Small) { alignment = TextAnchor.MiddleLeft, wordWrap = false };
+                topWidths = new float[Top.Length];
+                topWidth = timeW;
+                for (int i = 0; i < Top.Length; i++)
+                {
+                    topWidths[i] = Mathf.Ceil(word.CalcSize(new GUIContent(Top[i].what)).x);
+                    topWidth += RetroStyle.KeysWidth(Top[i].key) + 5 + topWidths[i] + gap;
+                }
+            }
+            float x = Ui.W - 16 - topWidth;
+            for (int i = 0; i < Top.Length; i++)
+            {
+                x = RetroStyle.DrawKeys(x, y, Top[i].key) + 5;
+                GUI.Label(new Rect(x, y, topWidths[i], RetroStyle.KeyH), Top[i].what, word);
+                x += topWidths[i] + gap;
+            }
+            GUI.Label(new Rect(x, y, timeW, RetroStyle.KeyH), $"{(int)(lt / 60),2}:{(int)(lt % 60):00}", word);
         }
 
         void Timeline()
@@ -52,7 +79,7 @@ namespace NoisyRoom
                 GUI.DrawTexture(new Rect(bar.x + 5 + (float)(b / SceneClock.LoopSeconds) * (bar.width - 10) - 1.5f, bar.y - 8, 3, 10), tick);
             float v = GUI.HorizontalSlider(bar, (float)now, 0f, (float)SceneClock.LoopSeconds);
             if (Mathf.Abs(v - (float)now) > 0.01f) { scrubbing = true; scrubValue = v; }
-            GUI.Label(new Rect(bar.xMax + 12, r.y + r.height / 2 - 12, 140, 26), $"{Ui.Fmt(now),5} / 5:00", RetroStyle.Mono);
+            GUI.Label(new Rect(bar.xMax + 12, r.y + r.height / 2 - 12, 140, 26), $"{Ui.Fmt(now),5} / {Ui.Fmt(SceneClock.LoopSeconds)}", RetroStyle.Mono);
             if (GUI.Button(new Rect(r.xMax - 92, r.y + 4, 84, r.height - 8), "5s >>", RetroStyle.ButtonSmall)) clock.Skip(SkipSeconds);
         }
 
@@ -62,9 +89,10 @@ namespace NoisyRoom
             ("Shift + arrows", "turn on the spot"),
             ("Ctrl + arrows", "walk slowly"),
             ("M", "mark the person you face (is it Wes?)"),
-            ("N", "type a note (Enter adds it, Esc stops)"),
+            ("N", "type a note (Enter adds it and leaves the box, Esc leaves without adding)"),
             ("B", "bookmark this moment (a note + a tick on the timeline)"),
             (", and .", "rewind / skip 5 s (or drag the timeline)"),
+            ("R", "play / stop Wes's voice sample (without opening the notebook)"),
             ("Tab", "notebook: Wes's voice sample, questions, notes"),
             ("H", "tips, one step at a time"),
             ("O", "show / hide objectives and notes"),
@@ -74,24 +102,39 @@ namespace NoisyRoom
             ("?", "this list"),
         };
 
-        GUIStyle keyStyle;
+        Vector2 helpScroll;
         void Help()
         {
-            if (keyStyle == null) keyStyle = new GUIStyle(RetroStyle.Body) { font = RetroStyle.MonoBold, normal = { textColor = RetroStyle.Amber } };
             Ui.Panel(900, 640, out var r);
             GUILayout.BeginArea(new Rect(r.x + RetroStyle.Pad, r.y + RetroStyle.Pad, r.width - 2 * RetroStyle.Pad, r.height - 2 * RetroStyle.Pad));
             GUILayout.Label("Controls", RetroStyle.Title);
             GUILayout.Space(RetroStyle.S2);
-            foreach (var k in Keys)
-            {
-                GUILayout.BeginHorizontal();
-                GUILayout.Label(k.key, keyStyle, GUILayout.Width(230));
-                GUILayout.Label(k.what, RetroStyle.Body);
-                GUILayout.EndHorizontal();
-            }
-            GUILayout.FlexibleSpace();
+            helpScroll = GUILayout.BeginScrollView(helpScroll, GUILayout.ExpandHeight(true));
+            foreach (var k in Keys) RetroStyle.KeyRow(k.key, k.what, 190);
+            GUILayout.EndScrollView();
+            GUILayout.Space(RetroStyle.S2);
             if (GUILayout.Button("Close (?)", RetroStyle.Button, GUILayout.Height(RetroStyle.ButtonH))) Ui.Open = Ui.Overlay.None;
             GUILayout.EndArea();
+            Ui.EatMouse(r);
+        }
+    }
+
+    /// Short messages. In front of the overlays (an objective can tick while the notebook is open), at the very
+    /// top of the screen then so the panel stays readable.
+    public class ToastUI : MonoBehaviour
+    {
+        GameFlow flow;
+        void Awake() => flow = GetComponent<GameFlow>();
+
+        void OnGUI()
+        {
+            if (flow == null || flow.state != GameFlow.State.Lounge || Ui.Paused) return;
+            Ui.Canvas();
+            GUI.depth = 2;
+            string toast = Ui.CurrentToast();
+            if (toast == null) return;
+            bool over = Ui.Open != Ui.Overlay.None;
+            GUI.Box(new Rect((over ? Ui.W / 2 : Ui.PlayCX) - 360, over ? 2 : Ui.TopBar + 52, 720, over ? 46 : 56), toast, RetroStyle.Box);
         }
     }
 }

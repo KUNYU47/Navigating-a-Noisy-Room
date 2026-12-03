@@ -18,7 +18,7 @@ namespace NoisyRoom
         static float F(string key, float def) => IsTest ? def : PlayerPrefs.GetFloat(key, def);
         static void Put(string key, float v) { if (!IsTest) PlayerPrefs.SetFloat(key, v); }
 
-        public const float DefaultMusicDb = 4f, DefaultDuckDb = -6f, DefaultAudioGlitches = 0.5f;
+        public const float DefaultMusicDb = 10f, DefaultDuckDb = -6f, DefaultAudioGlitches = 0.5f;
 
         /// AudioListener volume 0..1.
         public static float MasterVolume { get => F("master_volume", 1f); set => Put("master_volume", Mathf.Clamp01(value)); }
@@ -35,12 +35,20 @@ namespace NoisyRoom
         /// Level of the positional crowd events (laughter, cheers, glasses), dB.
         public static float CrowdEventsDb { get => F("crowd_events_db", 0f); set => Put("crowd_events_db", Mathf.Clamp(value, -20f, 10f)); }
         /// Left side panel (objectives + notes) open / notes section open.
-        public static bool PanelOpen { get => F("panel_open", 1f) > 0.5f; set => Put("panel_open", value ? 1f : 0f); }
+        public static bool? TestPanelOpen;   // -uitest only
+        public static bool PanelOpen { get => TestPanelOpen ?? F("panel_open", 1f) > 0.5f; set => Put("panel_open", value ? 1f : 0f); }
         public static bool NotesOpen { get => F("notes_open", 1f) > 0.5f; set => Put("notes_open", value ? 1f : 0f); }
 
         /// UI scale: 0.9, 1.0, 1.15 or 1.3.
         public static float? TestUiScale;
         public static float UiScale { get => TestUiScale ?? F("ui_scale", 1f); set => Put("ui_scale", value); }
+
+        /// Pause menu "Reset sound to defaults": forgets the player's sound choices (not the F4 tuning file).
+        public static void ResetSound()
+        {
+            if (IsTest) return;
+            foreach (var k in new[] { "master_volume", "voices_db", "music_db_v2", "duck_db", "audio_glitches", "crowd_events_db" }) PlayerPrefs.DeleteKey(k);
+        }
 
         public static void Save() { if (!IsTest) PlayerPrefs.Save(); }
     }

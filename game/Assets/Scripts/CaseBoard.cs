@@ -73,6 +73,7 @@ namespace NoisyRoom
             if (GUILayout.Button("Back to the lounge (E)", RetroStyle.Button, GUILayout.Height(RetroStyle.ButtonH))) Ui.Open = Ui.Overlay.None;
             GUILayout.EndHorizontal();
             GUILayout.EndArea();
+            Ui.EatMouse(r);
         }
     }
 }

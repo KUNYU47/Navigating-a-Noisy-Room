@@ -128,16 +128,47 @@ namespace NoisyRoom
             Check($"notes: {Notes.Lines.Count} lines, {Notes.Bookmarks.Count()} bookmark, jump to {Ui.Fmt(t0)} -> loop {clock.LoopTime:F1}",
                   Notes.Lines.Count(l => l.kind == Notes.Kind.Text) == 2 && Notes.Bookmarks.Count() == 1 && System.Math.Abs(clock.LoopTime - t0) < 1.0);
             yield return Shot(dir, "side_panel_notes", 0.3f);
+            SidePanel.Instance.EditNote(0, "edited, then clicked away");
+            yield return new WaitForSecondsRealtime(0.5f);
+            Check("the edit box keeps the keyboard", Ui.Typing);
+            SidePanel.Instance.StopTyping();                   // what a click in the room calls
+            Check("note edit is saved on leaving the box", Notes.Lines[0].text == "edited, then clicked away" && !Ui.Typing);
+            SidePanel.Instance.EditNote(0, "   ");
+            yield return new WaitForSecondsRealtime(0.3f);
+            SidePanel.Instance.StopTyping();
+            Check("an emptied note keeps its text", Notes.Lines[0].text == "edited, then clicked away");
 
             // ---- pause stops the clock; tips; help; restart ----
             SetPaused(true);
             double p0 = clock.LoopTime;
             yield return new WaitForSecondsRealtime(1.0f);
-            Check($"pause freezes loop time ({p0:F2} -> {clock.LoopTime:F2}) and stops loops", System.Math.Abs(clock.LoopTime - p0) < 0.01 && !clock.sources.Any(x => x != null && x.isPlaying));
+            bool Voice(AudioSource x) => x.transform.parent.name == "Speakers";
+            Check($"pause freezes loop time ({p0:F2} -> {clock.LoopTime:F2}) and stops the voices", System.Math.Abs(clock.LoopTime - p0) < 0.01 && !clock.sources.Any(x => Voice(x) && x.isPlaying));
+            Check($"the background plays on while paused, turned down (room {RoomDb:F1} dB)", clock.sources.Where(x => !Voice(x)).All(x => x.isPlaying) && Mathf.Abs(RoomDb - PauseBackgroundDb) < 0.5f);
             yield return Shot(dir, "pause_menu", 0.2f);
             SetPaused(false);
             yield return new WaitForSecondsRealtime(1.0f);
+            Check($"everything plays after resume (room {RoomDb:F1} dB)", clock.sources.All(x => x.isPlaying) && Mathf.Abs(RoomDb) < 0.5f);
             Check($"resume continues (loop {clock.LoopTime:F2}, expect ~{p0 + 1:F2})", System.Math.Abs(clock.LoopTime - (p0 + 1)) < 0.4);
+            // ---- dancers block the player; the archway stays open; headphone replay silences the background ----
+            var pcc = player.GetComponent<CharacterController>();
+            Place(-2.6f, 5.2f, -4f, 5.2f);
+            yield return null;
+            for (int i = 0; i < 40; i++) { pcc.Move(new Vector3(-0.05f, 0, 0)); yield return null; }
+            float px = player.transform.position.x;
+            Check($"a dancer blocks the player (stopped at x {px:F2}, dancer at -4.00)", px > -3.55f && px < -3.2f);
+            Place(1.5f, 5.0f, -2f, 5.0f);
+            yield return null;
+            for (int i = 0; i < 80; i++) { pcc.Move(new Vector3(-0.05f, 0, 0)); yield return null; }
+            Check($"the archway is still open (reached x {player.transform.position.x:F2})", player.transform.position.x < -1.5f);
+            SetPaused(true);
+            yield return null;
+            ReplayHeadphoneCheck();
+            yield return new WaitForSecondsRealtime(0.3f);
+            Check($"headphone check silences the room (room {RoomDb:F0} dB)", !clock.sources.Any(x => x.isPlaying) && RoomDb < -70f);
+            EnterLounge();
+            yield return new WaitForSecondsRealtime(1.0f);
+            Check("everything plays after the headphone check", clock.sources.All(x => x.isPlaying));
             Tips.ShowAll(true); Ui.Open = Ui.Overlay.Tips;
             yield return Shot(dir, "tips_all_steps");
             Tips.ShowAll(false); Ui.Open = Ui.Overlay.Help;
@@ -189,12 +220,15 @@ namespace NoisyRoom
                 }
                 Place(13.4f, 4.0f, 14.8f, 4.0f);
                 yield return UiShot(dir, tag, "lounge_hud_panel_prompt");
+                Settings.TestPanelOpen = false; yield return UiShot(dir, tag, "lounge_panel_hidden"); Settings.TestPanelOpen = null;
                 foreach (var o in new[] { Ui.Overlay.Notebook, Ui.Overlay.Tips, Ui.Overlay.Board, Ui.Overlay.Help })
                 {
                     if (o == Ui.Overlay.Tips) Tips.ShowAll(true);
                     Ui.Open = o; yield return UiShot(dir, tag, o.ToString().ToLowerInvariant());
                     Ui.Open = Ui.Overlay.None;
                 }
+                Tips.FoldAll(true); Ui.Open = Ui.Overlay.Tips; yield return UiShot(dir, tag, "tips_folded");
+                Ui.Open = Ui.Overlay.None; Tips.FoldAll(false);
                 Tips.ShowAll(false);
                 yield return null; yield return null;
                 Marking.Instance.OpenMenu(); yield return UiShot(dir, tag, "mark_menu"); Marking.Instance.Close();

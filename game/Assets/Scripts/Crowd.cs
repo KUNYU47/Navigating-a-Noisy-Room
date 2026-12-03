@@ -127,6 +127,18 @@ namespace NoisyRoom
                 peaks.Sort();
                 Debug.Log($"[EventTest] {kind}: loudest frame over the bed {string.Join(", ", peaks.Select(p => p.ToString("+0.0;-0.0")))} dB (median {peaks[1]:+0.0;-0.0})");
             }
+            // dance-floor cheers: from the lounge (must stay under the voices, about -19 dBFS) and on the dance floor
+            foreach (var (where, at, spot) in new[] { ("Theo/June spot", new Vector2(8.45f, 6.8f), new Vector3(-2.5f, 1.6f, -5f)), ("Rosa/Frank spot", new Vector2(7.3f, 2.9f), new Vector3(-3f, 1.6f, -1.5f)), ("archway", new Vector2(0.6f, 5f), new Vector3(-4f, 1.6f, -3.2f)), ("dance floor", new Vector2(-5f, 5f), new Vector3(-7f, 1.6f, -5f)) })
+            {
+                Put(player, at, 270f);
+                double here = 0, peak = -200;
+                yield return new WaitForSeconds(0.5f);
+                yield return Level(v => here = v, false, null, 30);
+                ev.TriggerDance("cheer", 15.5f, spot);
+                yield return PeakFrame(v => peak = v, 3f);
+                Debug.Log($"[EventTest] dance cheer heard at {where}: loudest frame {peak:F1} dBFS, crowd bed there {here:F1}");
+            }
+            Put(player, new Vector2(8.0f, 6.6f), 0f);
             // the events alone (crowd bed muted), to see their own level at the listener
             foreach (var w in FindObjectsByType<AudioSource>(FindObjectsSortMode.None)) if (w.name.StartsWith("Walla_")) w.volume = 0f;
             foreach (var kind in new[] { "laugh", "cheer" })
@@ -177,7 +189,10 @@ namespace NoisyRoom
                 ("Rosa/Frank (bar)", new Vector2(7.3f, 2.9f), 0f, Pair("Rosa", "Frank")),
                 ("Dre/Priya (entrance)", new Vector2(10.7f, 7.7f), 180f, Pair("Dre", "Priya")),
                 ("lounge centre", new Vector2(8.0f, 5.0f), 0f, new AudioSource[0]),
+                ("archway", new Vector2(0.6f, 5.0f), 270f, new AudioSource[0]),
+                ("dance floor", new Vector2(-5.0f, 5.0f), 270f, new AudioSource[0]),
             };
+            var loungeWalla = walla.Where(a => !a.name.StartsWith("Walla_Dance_")).ToArray();
             var gf = GameFlow.Instance;
             Debug.Log($"[MusicTest] music trim {(gf != null ? gf.MusicDb : 0):+0;-0;0} dB, {pa.Length} PA, {walla.Length} walla");
             foreach (var sp in spots)
@@ -190,9 +205,11 @@ namespace NoisyRoom
                 if (sp.pair.Length > 0) { Only(sp.pair); clock.Seek(20); yield return Level(v => speech = v, true); }
                 Only(pa); clock.Seek(60); yield return Level(v => mus = v, false, v => musLow = v);
                 Only(walla); clock.Seek(60); yield return Level(v => crowd = v, false);
+                double before = 0;
+                Only(loungeWalla); clock.Seek(60); yield return Level(v => before = v, false);
                 Only(pa.Concat(walla)); clock.Seek(60); yield return Level(v => both = v, false);
                 string snr = sp.pair.Length > 0 ? $", speech {speech:F1} dBFS -> speech vs music+crowd {speech - both:+0.0;-0.0} dB" : "";
-                Debug.Log($"[MusicTest] {sp.name} @({sp.pos.x:F1},{sp.pos.y:F1}): music {mus:F1} dBFS (below 200 Hz {musLow:F1}), crowd {crowd:F1}, music+crowd {both:F1}{snr}");
+                Debug.Log($"[MusicTest] {sp.name} @({sp.pos.x:F1},{sp.pos.y:F1}): music {mus:F1} dBFS (below 200 Hz {musLow:F1}), crowd {crowd:F1} (lounge crowd only {before:F1}), music+crowd {both:F1}{snr}");
             }
             foreach (var a in all) a.volume = vol[a];
             Application.Quit();
@@ -241,7 +258,7 @@ namespace NoisyRoom
             foreach (var s in srcs)
             {
                 var sas = s.GetComponent<SteamAudio.SteamAudioSource>();
-                if (sas != null) sas.reflections = on;
+                if (sas != null && sas.currentBakedSource != null) sas.reflections = on;   // the dance-floor crowd has no bake
             }
 #endif
         }

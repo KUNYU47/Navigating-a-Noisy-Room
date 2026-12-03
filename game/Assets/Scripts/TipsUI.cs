@@ -10,7 +10,7 @@ namespace NoisyRoom
     /// (script/cues.csv) and were checked against the stems (onsets within 0.1 s).
     public class TipsUI : MonoBehaviour
     {
-        class TipTrack { public string title; public string[] steps; public int shown; }
+        class TipTrack { public string title; public string[] steps; public int shown; public bool folded; }
         readonly List<TipTrack> tips = new List<TipTrack>
         {
             new TipTrack { title = "Finding Wes", steps = new[] {
@@ -45,6 +45,7 @@ namespace NoisyRoom
         Vector2 scroll;
 
         public void ShowAll(bool all) { foreach (var t in tips) t.shown = all ? t.steps.Length : 0; }
+        public void FoldAll(bool folded) { foreach (var t in tips) t.folded = folded; }
 
         void OnGUI()
         {
@@ -63,15 +64,20 @@ namespace NoisyRoom
             {
                 GUILayout.Space(RetroStyle.S2);
                 GUILayout.BeginHorizontal();
-                GUILayout.Label($"{t.title}  ({t.shown}/{t.steps.Length})", RetroStyle.Heading2, GUILayout.Width(inner - 220));
+                GUILayout.Label($"{t.title}  ({t.shown}/{t.steps.Length})", RetroStyle.Heading2, GUILayout.Width(inner - 320));
                 GUILayout.FlexibleSpace();
+                // hides / shows the steps revealed so far (nothing to fold before the first step)
+                if (RetroStyle.Btn(t.folded ? "Open" : "Fold", RetroStyle.ButtonSmall, t.shown > 0, GUILayout.Width(84), GUILayout.Height(RetroStyle.ButtonH)))
+                    t.folded = !t.folded;
+                GUILayout.Space(RetroStyle.Gap);
                 if (RetroStyle.Btn(t.shown == 0 ? "First step" : "Next step", RetroStyle.Button, t.shown < t.steps.Length, GUILayout.Width(170), GUILayout.Height(RetroStyle.ButtonH)))
                 {
                     t.shown++;
+                    t.folded = false;
                     SessionLog.Event("tip", $"{t.title} step {t.shown}");
                 }
                 GUILayout.EndHorizontal();
-                for (int i = 0; i < t.shown; i++)
+                for (int i = 0; i < t.shown && !t.folded; i++)
                 {
                     var stamps = Stamp.Matches(t.steps[i]);
                     GUILayout.BeginHorizontal();
@@ -90,6 +96,7 @@ namespace NoisyRoom
             GUILayout.Space(RetroStyle.S2);
             if (GUILayout.Button("Close (H)", RetroStyle.Button, GUILayout.Height(RetroStyle.ButtonH))) Ui.Open = Ui.Overlay.None;
             GUILayout.EndArea();
+            Ui.EatMouse(r);
         }
     }
 }

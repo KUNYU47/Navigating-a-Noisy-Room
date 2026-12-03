@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace NoisyRoom
@@ -27,7 +28,7 @@ namespace NoisyRoom
         public const float S1 = 4, S2 = 8, S3 = 16, S4 = 24, ButtonH = 44, Gap = 8, Pad = 24;
 
         public static GUIStyle Title, Heading2, Body, Paragraph, Small, Button, ButtonSmall, Box, Choice, Notes, Mono,
-            Tag, Bubble, Alert, PanelBox, Line, LineButton, Value, Toggle, Check;
+            Tag, Bubble, Alert, PanelBox, Line, LineButton, Value, Toggle, Check, Key, KeyText;
         public static Font MonoFont, MonoBold, SansFont;
 
         static Color Hex(int rgb, float a = 1f) =>
@@ -121,6 +122,14 @@ namespace NoisyRoom
             PanelBox = new GUIStyle(Box);
             PanelBox.normal.background = Framed(new Color(Ink.r, Ink.g, Ink.b, 0.9f), new Color(Beige.r, Beige.g, Beige.b, 0.7f), 1);
 
+            // keycaps in control hints: amber on umber, with a thicker lower edge like a physical key
+            Key = new GUIStyle(GUI.skin.box) { font = MonoBold, fontSize = Caption + 1, wordWrap = false, richText = false,
+                alignment = TextAnchor.MiddleCenter, clipping = TextClipping.Overflow,
+                border = new RectOffset(3, 3, 3, 4), padding = new RectOffset(7, 7, 0, 2), margin = new RectOffset(0, 0, 2, 2) };
+            Key.normal.background = Keycap(Umber, Amber);
+            Key.normal.textColor = Amber;
+            KeyText = new GUIStyle(Body) { alignment = TextAnchor.MiddleLeft, wordWrap = false };
+
             // disabled buttons: still readable (4.7:1), clearly not clickable
             disabled = Framed(DisabledFill, Umber, 2);
         }
@@ -159,6 +168,95 @@ namespace NoisyRoom
             float r = GUILayout.HorizontalSlider(v, lo, hi, GUILayout.Height(22), GUILayout.Width(width));
             GUILayout.Space(S2);
             return r;
+        }
+
+        // ---- keycaps ----
+        public const float KeyH = 24;
+        const float KeyGap = 6;
+        struct KeyPart { public GUIContent text; public bool cap; public float width; }
+        static readonly Dictionary<string, KeyPart[]> keyParts = new Dictionary<string, KeyPart[]>();
+        static readonly Dictionary<string, (GUIContent content, float width)> keyWords = new Dictionary<string, (GUIContent, float)>();
+        static readonly GUIContent colon = new GUIContent(":");
+
+        static Texture2D Keycap(Color fill, Color edge)
+        {
+            var t = Framed(fill, edge, 2);
+            for (int x = 0; x < t.width; x++) t.SetPixel(x, 2, edge);   // row 0 is the bottom
+            t.Apply();
+            return t;
+        }
+
+        /// "Shift + arrows" -> [Shift] + [arrows]. Words between keys (+ / and or) are plain text. Cached.
+        static KeyPart[] Parts(string keys)
+        {
+            if (keyParts.TryGetValue(keys, out var parts)) return parts;
+            var words = keys.Split(' ');
+            parts = new KeyPart[words.Length];
+            for (int i = 0; i < words.Length; i++)
+            {
+                var c = new GUIContent(words[i]);
+                bool cap = !(words[i] == "+" || words[i] == "/" || words[i] == "and" || words[i] == "or");
+                parts[i] = new KeyPart { text = c, cap = cap, width = Mathf.Ceil(cap ? Mathf.Max(KeyH, Key.CalcSize(c).x) : KeyText.CalcSize(c).x) };
+            }
+            keyParts[keys] = parts;
+            return parts;
+        }
+
+        /// Width of the keycaps for `keys` drawn on one line.
+        public static float KeysWidth(string keys)
+        {
+            var parts = Parts(keys);
+            float w = KeyGap * (parts.Length - 1);
+            foreach (var p in parts) w += p.width;
+            return w;
+        }
+
+        /// Draws keycaps inline at (x, y); returns the x where they end.
+        public static float DrawKeys(float x, float y, string keys)
+        {
+            var parts = Parts(keys);
+            for (int i = 0; i < parts.Length; i++)
+            {
+                if (i > 0) x += KeyGap;
+                GUI.Label(new Rect(x, y, parts[i].width, KeyH), parts[i].text, parts[i].cap ? Key : KeyText);
+                x += parts[i].width;
+            }
+            return x;
+        }
+
+        /// One control per line: keycaps, a colon, the description (wraps). keyWidth lines up the descriptions of several rows.
+        public static void KeyRow(string keys, string what, float keyWidth = 0, GUIStyle text = null)
+        {
+            float w = Mathf.Max(keyWidth, KeysWidth(keys) + 20);
+            GUILayout.BeginHorizontal();
+            var r = GUILayoutUtility.GetRect(w, KeyH + 4, GUILayout.Width(w), GUILayout.Height(KeyH + 4));
+            float end = DrawKeys(r.x, r.y + 2, keys);
+            GUI.Label(new Rect(end + 3, r.y + 2, 12, KeyH), colon, KeyText);
+            GUILayout.BeginVertical();
+            GUILayout.Space(2);
+            GUILayout.Label(what, text ?? Body);
+            GUILayout.EndVertical();
+            GUILayout.EndHorizontal();
+        }
+
+        static (GUIContent content, float width) Word(string s)
+        {
+            if (keyWords.TryGetValue(s, out var w)) return w;
+            var c = new GUIContent(s);
+            return keyWords[s] = (c, Mathf.Ceil(KeyText.CalcSize(c).x));
+        }
+
+        /// A one-line prompt box: optional lead text, keycaps, ": what", centred in r.
+        public static void KeyPrompt(Rect r, GUIStyle box, string keys, string what, string lead = "")
+        {
+            GUI.Box(r, GUIContent.none, box);
+            var before = Word(lead); var after = Word(what);
+            float gap = lead.Length > 0 ? 20 : 0, y = r.y + (r.height - KeyH) / 2;
+            float x = r.x + (r.width - (before.width + gap + KeysWidth(keys) + 22 + after.width)) / 2;
+            if (lead.Length > 0) GUI.Label(new Rect(x, y, before.width, KeyH), before.content, KeyText);
+            x = DrawKeys(x + before.width + gap, y, keys);
+            GUI.Label(new Rect(x + 3, y, 12, KeyH), colon, KeyText);
+            GUI.Label(new Rect(x + 22, y, after.width, KeyH), after.content, KeyText);
         }
 
         static Texture2D[] stripes;

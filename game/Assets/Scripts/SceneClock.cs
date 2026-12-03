@@ -23,7 +23,8 @@ namespace NoisyRoom
         public double StartDsp { get; private set; }
         public double OffsetSeconds { get; private set; }
 
-        /// True while the game is paused: the loops are stopped and the loop time stands still.
+        /// True while the game is paused: the voices are stopped and the loop time stands still. The crowd and
+        /// the music may keep playing (see Pause).
         public bool Paused { get; private set; }
         double pausedAt;
 
@@ -32,7 +33,7 @@ namespace NoisyRoom
             get
             {
                 if (Paused) return pausedAt;
-                double t = AudioSettings.dspTime - StartDsp + OffsetSeconds;
+                double t = System.Math.Max(0, AudioSettings.dspTime - StartDsp) + OffsetSeconds;   // hold until a scheduled start
                 t %= LoopSeconds;
                 return t < 0 ? t + LoopSeconds : t;
             }
@@ -107,21 +108,36 @@ namespace NoisyRoom
             if (log) SessionLog.Event("seek", $"{t:F1}");
         }
 
-        /// Real pause: stops every loop and freezes the loop time; Resume() restarts them all,
-        /// sample-locked, from the same point.
-        public void Pause()
+        static bool IsVoice(AudioSource s) => s.transform.parent != null && s.transform.parent.name == "Speakers";
+        bool backgroundStopped;
+
+        /// Real pause: stops the voices and freezes the loop time; Resume() restarts them, sample-locked, from
+        /// the same point. With keepBackground the crowd and the music play on (GameFlow turns the room down),
+        /// otherwise they stop too. Can be called again while paused to stop the background as well.
+        public void Pause(bool keepBackground = false)
         {
-            if (!Started || Paused) return;
-            pausedAt = LoopTime;
-            Paused = true;
-            foreach (var s in sources) if (s != null) s.Stop();
+            if (!Started) return;
+            if (!Paused) { pausedAt = LoopTime; Paused = true; backgroundStopped = false; }
+            if (!keepBackground) backgroundStopped = true;
+            foreach (var s in sources) if (s != null && (backgroundStopped || IsVoice(s))) s.Stop();
         }
 
         public void Resume()
         {
             if (!Paused) return;
             Paused = false;
-            Seek(pausedAt, false);
+            if (backgroundStopped) { Seek(pausedAt, false); return; }
+            // only the voices restart: the crowd and the music went on without a break
+            double dsp = AudioSettings.dspTime + 0.08;
+            foreach (var s in sources)
+            {
+                if (s == null || s.clip == null || !IsVoice(s)) continue;
+                s.Stop();
+                s.timeSamples = SampleAt(s, pausedAt);
+                s.PlayScheduled(dsp);
+            }
+            StartDsp = dsp;
+            OffsetSeconds = pausedAt;
         }
 
         /// Jumps forward (+) or back (-) by a number of seconds, wrapping around the loop.

@@ -31,7 +31,8 @@ namespace NoisyRoom.EditorTools
                 locationPathName = path,
                 target = target,
                 targetGroup = BuildTargetGroup.Standalone,
-                options = BuildOptions.Development,   // PoC: dev build so Player.log has full detail
+                // release build; add -dev to the Unity command line for a development build (full Player.log detail)
+                options = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-dev") >= 0 ? BuildOptions.Development : BuildOptions.None,
             };
             var report = BuildPipeline.BuildPlayer(opts);
             var s = report.summary;

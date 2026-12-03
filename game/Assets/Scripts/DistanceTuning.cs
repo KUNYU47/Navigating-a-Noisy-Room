@@ -33,18 +33,19 @@ namespace NoisyRoom
             public float voiceReverb = NaturalVoiceReverb;   // dialogue reflectionsMixLevel
             public float wallaReverb = NaturalWallaReverb;   // walla reflectionsMixLevel
             public float wallaDb = NaturalWallaDb;           // walla level relative to the scene
-            // 2026-11-29: steeper so neighbouring pairs bleed into each other less (was 1.2 m / 0.7 / -18 dB)
+            // 2026-12-02: the player-tuned F4 values are the defaults (was 1.5 m / k 1.2 / -32 dB / 120 ms):
+            // a gentler fade, so the far conversations stay audible as a "noisy room" instead of dropping away.
             public float fadeStart = 1.5f;                   // m, full level inside this
-            public float k = 1.2f;                           // exponent: 1 = -6 dB per doubling, 1.2 = -7.2 dB
-            public float floorDb = -32f;                     // never quieter than this
-            public float smoothMs = 120f;                    // gain smoothing time constant
+            public float k = 0.55f;                          // exponent: 1 = -6 dB per doubling, 0.55 = -3.3 dB
+            public float floorDb = -15f;                     // never quieter than this
+            public float smoothMs = 180f;                    // gain smoothing time constant
             // The baked reverb of a voice barely falls with distance in this room, so far pairs stayed
             // almost as loud as the near one (measured with -bleedtest). Beyond 2 m a voice's reverb is
             // turned down too: (2 m / r)^reverbFade, never below -24 dB. 0 = physical (off).
             public float reverbFade = 1.5f;
             public bool occlusion = true;                    // dialogue occlusion by furniture/walls
             public bool transmission = true;                 // dialogue transmission through geometry
-            public float occlusionRadius = 0.5f;             // m, volumetric occlusion source radius
+            public float occlusionRadius = 0.7f;             // m, volumetric occlusion source radius
             public bool bilinearHrtf = true;                 // HRTF interpolation Bilinear (else Nearest)
 
             public Tuning Copy() => (Tuning)MemberwiseClone();
@@ -63,12 +64,17 @@ namespace NoisyRoom
 
         // "Natural": dialogue DRR about 0 dB at ~1.5 m (the room's critical distance). Measured with -irtest +
         // tools/rt60.py after the 2026-11-29 re-bake: DRR -5.0 dB at 1.46 m with mix 0.45, so 0.45 * 10^(-5/20) = 0.25.
-        public const float NaturalVoiceReverb = 0.25f;
-        public const float NaturalWallaReverb = 0.45f;
+        // 2026-12-02: raised to the player-tuned values (0.50 voice / 0.72 crowd; were 0.25 / 0.45), a roomier pub.
+        public const float NaturalVoiceReverb = 0.50f;
+        public const float NaturalWallaReverb = 0.72f;
         // Crowd trim: -7.5 dB put the 12 reverberant emitters about +3 dB over the old 5 dry walla; for the
         // denser, more chaotic loops (2026-11-29) the crowd is about 6 dB louder again, checked with -musictest so
         // speech stays >= 6 dB above music + crowd at every pair's listening spot.
-        public const float NaturalWallaDb = -1.0f;
+        // 2026-12-02: the player-tuned crowd trim is -7.5 dB (was -1.0), so the voices sit clearly above the crowd.
+        public const float NaturalWallaDb = -7.5f;
+
+        /// The dance-floor crowd is this much louder than the lounge crowd (+5 dB; checked with -musictest).
+        public const float DanceCrowdGain = 1.8f;
 
         public static Tuning Natural() => new Tuning();
         public static Tuning Dry() => new Tuning
@@ -79,7 +85,7 @@ namespace NoisyRoom
         public static Tuning Roomy() => new Tuning
         {
             voiceReverb = NaturalVoiceReverb * 2f, wallaReverb = Mathf.Min(1f, NaturalWallaReverb * 1.6f),
-            fadeStart = 1.8f, k = 0.9f, floorDb = -26f, smoothMs = 180f, occlusionRadius = 0.7f, reverbFade = 0.8f,
+            fadeStart = 1.8f, k = 0.45f, floorDb = -12f, smoothMs = 180f, occlusionRadius = 0.7f, reverbFade = 0.8f,
         };
 
         [System.NonSerialized] public Tuning settings = new Tuning();   // not saved in the scene: code defaults or the user's JSON
@@ -92,7 +98,7 @@ namespace NoisyRoom
 
         class Entry
         {
-            public AudioSource src; public bool walla; public float gain = -1f;
+            public AudioSource src; public bool walla, dance; public float gain = -1f;
 #if STEAMAUDIO_ENABLED
             public SteamAudioSource sas; public float sceneReflMix; public bool sceneDist; public DistanceAttenuationInput sceneDistInput;
 #endif
@@ -134,7 +140,7 @@ namespace NoisyRoom
                 bool walla = g == "Walla" || a.name.StartsWith("Walla_");
                 bool dialogue = g == "Dialogue" || (a.transform.parent != null && a.transform.parent.name == "Speakers");
                 if (!walla && !dialogue) continue;
-                var e = new Entry { src = a, walla = walla };
+                var e = new Entry { src = a, walla = walla, dance = a.name.StartsWith("Walla_Dance_") };
 #if STEAMAUDIO_ENABLED
                 e.sas = a.GetComponent<SteamAudioSource>();
                 if (e.sas == null) continue;
@@ -184,7 +190,7 @@ namespace NoisyRoom
                 float target = settings.Gain(Vector3.Distance(lp, e.src.transform.position));
                 e.gain = snap || e.gain < 0f ? target : e.gain + (target - e.gain) * a;
                 s.distanceAttenuation = false;
-                s.directMixLevel = e.gain * (e.walla ? wallaGain : voiceGain);
+                s.directMixLevel = e.gain * (e.walla ? wallaGain * (e.dance ? DanceCrowdGain : 1f) : voiceGain);
                 float dist = Vector3.Distance(lp, e.src.transform.position);
                 s.reflectionsMixLevel = e.walla ? settings.wallaReverb * wallaGain : settings.voiceReverb * voiceGain * settings.ReverbGain(dist);
                 if (!e.walla)

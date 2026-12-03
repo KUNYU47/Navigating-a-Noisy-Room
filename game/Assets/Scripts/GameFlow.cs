@@ -28,7 +28,7 @@ namespace NoisyRoom
         public AudioMixer mixer;              // exposes "RoomVolume"
 
         [Header("Tuning")]
-        [Tooltip("Ignored at run time: the dance-floor trim comes from Settings.MusicDb (default +4 dB).")]
+        [Tooltip("Ignored at run time: the dance-floor trim comes from Settings.MusicDb (default +10 dB).")]
         public float musicDb = Settings.DefaultMusicDb;
         public float hint1At = 360f, hint2At = 540f;
 
@@ -72,7 +72,7 @@ namespace NoisyRoom
             Ui.Open = Ui.Overlay.None; Ui.Typing = false;
             T Need<T>() where T : Component => GetComponent<T>() ?? gameObject.AddComponent<T>();
             Board = Need<CaseBoard>(); Tips = Need<TipsUI>();
-            Need<Objectives>(); Need<Marking>(); Need<SidePanel>(); Need<Hud>(); Need<NotebookUI>(); Need<PauseMenu>(); Need<SpeakerBubbles>();
+            Need<Objectives>(); Need<Marking>(); Need<SidePanel>(); Need<Hud>(); Need<ToastUI>(); Need<NotebookUI>(); Need<PauseMenu>(); Need<SpeakerBubbles>();
             toneL = Tone(true); toneR = Tone(false);
             musicDb = Settings.MusicDb;
             AudioListener.volume = Settings.MasterVolume;
@@ -109,17 +109,22 @@ namespace NoisyRoom
         public void CaseSolved()
         {
             solvedAt = LoungeTime;
+            StopReference();   // R may still be playing the sample
             Ui.Open = Ui.Overlay.None;
             Go(State.Solved);
             SetRoomDb(-6f);
         }
 
-        /// Real pause: the conversations stop and resume, sample-locked, from the same loop time.
+        /// Room level while paused: the crowd and the music go on quietly.
+        public const float PauseBackgroundDb = -15f;
+
+        /// Real pause: the conversations stop and resume, sample-locked, from the same loop time. The background
+        /// (crowd, music, crowd events) keeps playing, turned down to PauseBackgroundDb.
         public void SetPaused(bool p)
         {
             if (p) { StopReference(); SidePanel.Instance?.StopTyping(); }
             Ui.Open = p ? Ui.Overlay.Pause : Ui.Overlay.None;
-            if (clock != null) { if (p) clock.Pause(); else clock.Resume(); }
+            if (clock != null) { if (p) clock.Pause(true); else clock.Resume(); }
             SessionLog.Event("pause", p ? "on" : "off");
         }
 
@@ -163,24 +168,30 @@ namespace NoisyRoom
 
         void LoungeKeys()
         {
-            if (Input.GetKeyDown(KeyCode.Escape))
-            {
-                if (Ui.Typing) SidePanel.Instance?.StopTyping();
-                else if (Ui.Open == Ui.Overlay.None) SetPaused(true);
-                else CloseOverlay();
-            }
-            if (Ui.Typing) { player.enabled = false; return; }   // typing notes: no hotkeys, no walking (the room keeps playing)
             if (!Ui.Paused)
             {
                 LoungeTime += Time.deltaTime;
                 if (!Hint1Shown && LoungeTime >= hint1At) { Hint1Shown = true; Ui.Toast("Hint: " + Hint1, 14f); SessionLog.Event("hint", "1"); }
                 if (!Hint2Shown && LoungeTime >= hint2At) { Hint2Shown = true; Ui.Toast("Hint: " + Hint2, 14f); SessionLog.Event("hint", "2"); }
             }
+            // typing notes: no hotkeys, no walking (the room and the clock keep going). SidePanel handles Esc and Enter.
+            if (Ui.HotkeysBlocked) { player.enabled = !Ui.Typing && Ui.Open == Ui.Overlay.None; return; }
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                if (Ui.Open == Ui.Overlay.None) SetPaused(true);
+                else CloseOverlay();
+            }
             var open = Ui.Open;
             bool free = open == Ui.Overlay.None;
             if (!Ui.Paused)
             {
                 if (Input.GetKeyDown(KeyCode.Tab)) Toggle(Ui.Overlay.Notebook);
+                // R: hear Wes's sample again right where you stand, to compare it with the voice in front of you
+                if (Input.GetKeyDown(KeyCode.R) && (free || open == Ui.Overlay.Notebook))
+                {
+                    if (ReferencePlaying) StopReference();
+                    else { PlayReference(); Ui.Toast("Wes's voice sample (R stops it)", 2.5f); }
+                }
                 if (Input.GetKeyDown(KeyCode.H)) Toggle(Ui.Overlay.Tips);
                 if (Input.GetKeyDown(KeyCode.Slash) || Input.GetKeyDown(KeyCode.Question)) Toggle(Ui.Overlay.Help);
                 if (Input.GetKeyDown(KeyCode.E) && (open == Ui.Overlay.Board || (free && Board.Near()))) Toggle(Ui.Overlay.Board);
@@ -253,7 +264,7 @@ namespace NoisyRoom
         {
             if (state != State.Lounge && state != State.Briefing) return;
             if (state == State.Briefing) return;   // the room is silent before the lounge
-            float target = Ui.Paused ? -80f : (ReferencePlaying ? Settings.DuckDb : 0f);
+            float target = Ui.Paused ? PauseBackgroundDb : (ReferencePlaying ? Settings.DuckDb : 0f);
             SetRoomDb(Mathf.MoveTowards(currentDb, target, 60f * Time.unscaledDeltaTime));
         }
 
@@ -381,6 +392,17 @@ namespace NoisyRoom
             GUILayout.EndArea();
         }
 
+        static readonly (string key, string what)[] BriefingKeys =
+        {
+            ("Shift", "turn on the spot"), ("Ctrl", "walk slowly"),
+            ("M", "mark the person you face"), ("N", "type a note"),
+            ("B", "bookmark"), ("R", "replay Wes's voice"),
+            ("Tab", "notebook"), ("H", "tips"),
+            (", and .", "rewind or skip the conversations (or use the timeline)"), ("E", "answer (at the case board)"),
+            ("Esc", "pause and settings"), ("?", "all controls"),
+        };
+        Vector2 briefingScroll;
+
         void DrawBriefing()
         {
             Ui.Panel(980, 700, out var r);
@@ -405,28 +427,86 @@ namespace NoisyRoom
             GUILayout.EndHorizontal();
             GUILayout.Space(RetroStyle.S3);
             GUILayout.Label("Controls", RetroStyle.Heading2);
-            GUILayout.Label("WASD or arrows: walk (you face where you walk and hear the room that way). Shift: turn on the spot. " +
-                            "Ctrl: walk slowly. M: mark the person you face. N: type a note. B: bookmark. Tab: notebook and Wes's voice. " +
-                            "H: tips. Timeline (or , and .): rewind or skip the conversations. E at the case board: answer. " +
-                            "Esc: pause and settings. ?: all controls.", RetroStyle.Paragraph);
+            briefingScroll = GUILayout.BeginScrollView(briefingScroll, GUILayout.ExpandHeight(true));
+            RetroStyle.KeyRow("WASD or arrows", "walk (you face where you walk and hear the room that way)");
+            float col = (r.width - 2 * RetroStyle.Pad - 40) / 2;
+            GUILayout.BeginHorizontal();
+            for (int c = 0; c < 2; c++)
+            {
+                if (c > 0) GUILayout.Space(RetroStyle.S3);
+                GUILayout.BeginVertical(GUILayout.Width(col));
+                for (int i = c * BriefingKeys.Length / 2; i < (c + 1) * BriefingKeys.Length / 2; i++)
+                    RetroStyle.KeyRow(BriefingKeys[i].key, BriefingKeys[i].what, c == 0 ? 82 : 128);
+                GUILayout.EndVertical();
+            }
+            GUILayout.EndHorizontal();
+            GUILayout.EndScrollView();
             GUILayout.EndArea();
+        }
+
+        // Where each answer came from (paraphrased from script/cues.csv; times come from SpeechTimeline).
+        static readonly (string part, string answer, string wes, (string id, string who)[] staff, string explained)[] Recap =
+        {
+            ("where", "Stockroom by the fire exit", "it went back to where Marco works", new[] { ("BAR", "the bartender") }, "Marco is covering the stockroom by the fire exit"),
+            ("when", "1:30 AM", "it was moved right at last call", new[] { ("BAR", "the bartender"), ("COA", "the coat check") }, "last call was at one thirty"),
+            ("colour", "Blue", "it is the colour of tonight's VIP wristbands", new[] { ("BNC", "the bouncer") }, "the VIP bands are blue tonight"),
+        };
+        string[] recapTimes;
+        Vector2 solvedScroll;
+
+        void DrawRecap()
+        {
+            if (recapTimes == null)
+                recapTimes = Recap.SelectMany(q => new[]
+                {
+                    $"Wes ({SpeechTimeline.Times(SpeechTimeline.Wes, "clue:" + q.part)}): {q.wes}.",
+                    string.Join(", ", q.staff.Select(s => $"{s.who} ({SpeechTimeline.Times(s.id, "decode:" + q.part)})")) + $": {q.explained}.",
+                }).Select(s => char.ToUpperInvariant(s[0]) + s.Substring(1)).ToArray();
+            var obj = Objectives.Instance;
+            GUILayout.Label("Where the clues were", RetroStyle.Heading2);
+            for (int i = 0; i < Recap.Length; i++)
+            {
+                GUILayout.BeginHorizontal();
+                GUILayout.Label(Recap[i].part.ToUpperInvariant(), RetroStyle.Tag, GUILayout.Width(76), GUILayout.Height(RetroStyle.KeyH));
+                GUILayout.Space(RetroStyle.S2);
+                GUILayout.BeginVertical();
+                GUILayout.Label(Recap[i].answer, RetroStyle.Body);
+                RecapLine(recapTimes[2 * i], obj != null && obj.ClueHeard.Contains(Recap[i].part));
+                RecapLine(recapTimes[2 * i + 1], obj != null && obj.DecodeHeard.Contains(Recap[i].part));
+                GUILayout.EndVertical();
+                GUILayout.EndHorizontal();
+                GUILayout.Space(RetroStyle.S1);
+            }
+            GUILayout.Label("[x] = ticked in your objectives. Times are on the 5:00 conversation timeline.", RetroStyle.Small);
+        }
+
+        static void RecapLine(string text, bool heard)
+        {
+            GUILayout.BeginHorizontal();
+            GUILayout.Label(heard ? "[x]" : "[ ]", RetroStyle.Check, GUILayout.Width(34));
+            GUILayout.Label(text, RetroStyle.Line);
+            GUILayout.EndHorizontal();
         }
 
         void DrawSolved()
         {
-            Ui.Panel(940, 640, out var r);
+            Ui.Panel(940, 768, out var r);
             GUILayout.BeginArea(new Rect(r.x + RetroStyle.Pad, r.y + RetroStyle.Pad, r.width - 2 * RetroStyle.Pad, r.height - 2 * RetroStyle.Pad));
             GUILayout.Label("Case cracked", RetroStyle.Title);
             int m = (int)(solvedAt / 60), sec = (int)(solvedAt % 60);
             var mk = Marking.Instance;
+            solvedScroll = GUILayout.BeginScrollView(solvedScroll, GUILayout.ExpandHeight(true));
             GUILayout.Label("The case is in the stockroom by the fire exit. It was moved at 1:30 AM, and it is blue.", RetroStyle.Paragraph);
             GUILayout.Space(RetroStyle.S2);
             GUILayout.Label($"Time in the lounge: {m}:{sec:00}\nCase board attempts: {Board.Attempts}\nTip steps used: {Tips.Used}\n" +
                             $"Wrong \"This is Wes\" marks: {(Objectives.Instance != null ? Objectives.Instance.WrongMarks : 0)}", RetroStyle.Body);
             GUILayout.Space(RetroStyle.S2);
+            DrawRecap();
+            GUILayout.Space(RetroStyle.S2);
             GUILayout.Label("Next: The Getaway Route. Head for the fire exit and hand over to the next puzzle.", RetroStyle.Paragraph);
-            GUILayout.FlexibleSpace();
+            GUILayout.Space(RetroStyle.S2);
             GUILayout.Label(Credits, RetroStyle.Small);
+            GUILayout.EndScrollView();
             GUILayout.Space(RetroStyle.S2);
             if (GUILayout.Button("Quit", RetroStyle.Button, GUILayout.Height(RetroStyle.ButtonH))) { Settings.Save(); Application.Quit(); }
             GUILayout.EndArea();

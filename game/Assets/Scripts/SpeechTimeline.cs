@@ -71,6 +71,14 @@ namespace NoisyRoom
 
         public static bool Speaking(string speaker, double t) => Current(speaker, t, out _);
 
+        /// Start times ("0:45 and 3:15") of a speaker's lines with this tag, for the recap on the solved screen.
+        public static string Times(string speaker, string tag)
+        {
+            Load();
+            if (!lines.TryGetValue(speaker, out var list)) return "";
+            return string.Join(" and ", list.Where(l => l.tag == tag).OrderBy(l => l.start).Select(l => Ui.Fmt(l.start)));
+        }
+
         /// Does any tagged line (clue, decoder, lure...) overlap [t0, t1]?
         public static bool AnyTagged(double t0, double t1)
         {

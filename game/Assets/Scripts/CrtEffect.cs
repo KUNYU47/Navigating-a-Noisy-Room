@@ -14,7 +14,7 @@ namespace NoisyRoom
     [RequireComponent(typeof(Camera))]
     public class CrtEffect : MonoBehaviour
     {
-        public const float DefaultStrength = 1.0f, DefaultDistortion = 0.5f;
+        public const float DefaultStrength = 1.0f, DefaultDistortion = 0.6f;
         // "_v2" keys: a strength saved by earlier versions (default 60 %) is ignored; only a value the
         // player sets in this version is remembered.
         const string StrengthKey = "crt_strength_v2", DistortionKey = "crt_distortion_v2";

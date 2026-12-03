@@ -16,6 +16,10 @@ namespace NoisyRoom
         public static Overlay Open = Overlay.None;
         /// True while a text field has the keyboard (notes): walking and hotkeys are off.
         public static bool Typing;
+        /// Frame in which typing ended. The key that ended it (Esc, Enter) must not also act as a hotkey, whichever of
+        /// OnGUI and Update sees it first.
+        public static int TypingEndFrame = -10;
+        public static bool HotkeysBlocked => Typing || Time.frameCount - TypingEndFrame <= 1;
         public static bool Paused => Open == Overlay.Pause;
         /// Width of the left side panel on the canvas (the camera is framed to the right of it).
         public const float PanelWidth = 300f;
@@ -60,10 +64,48 @@ namespace NoisyRoom
             RetroStyle.Stripe(r);
         }
 
+        /// Call at the end of a panel's OnGUI: clicks and scrolling on its empty parts stop here instead of reaching
+        /// the controls behind it (e.g. a note's delete button in the side panel).
+        public static void EatMouse(Rect r)
+        {
+            var e = Event.current;
+            if ((e.type == EventType.MouseDown || e.type == EventType.ScrollWheel) && r.Contains(e.mousePosition)) e.Use();
+        }
+
         // ---- toasts ----
         public static string ToastText;
         public static float ToastUntil;
-        public static void Toast(string text, float seconds = 3f) { ToastText = text; ToastUntil = Time.unscaledTime + seconds; }
+        // Toasts that arrive while another is showing wait their turn (e.g. two objectives ticking in the
+        // same second, or a hint and an objective), instead of overwriting it before it can be read.
+        // A waiting toast cuts the one on screen short, but only after that one has had MinToastSeconds
+        // (or 40 % of its own time, so a long hint stays readable).
+        const float MinToastSeconds = 2.5f;
+        const int MaxQueuedToasts = 4;
+        static float toastShownAt, toastSeconds;
+        static readonly Queue<(string text, float seconds)> toastQueue = new Queue<(string, float)>();
+        public static void Toast(string text, float seconds = 3f)
+        {
+            float now = Time.unscaledTime;
+            bool showing = !string.IsNullOrEmpty(ToastText) && now < ToastUntil;
+            if (showing && ToastText == text) { ToastUntil = Mathf.Max(ToastUntil, now + seconds); return; }
+            if (!showing) { ToastText = text; ToastUntil = now + seconds; toastShownAt = now; toastSeconds = seconds; return; }
+            foreach (var q in toastQueue) if (q.text == text) return;
+            if (toastQueue.Count >= MaxQueuedToasts) toastQueue.Dequeue();
+            toastQueue.Enqueue((text, seconds));
+            ToastUntil = Mathf.Min(ToastUntil, Mathf.Max(now, toastShownAt + Mathf.Max(MinToastSeconds, 0.4f * toastSeconds)));
+        }
+        /// The toast to show now (advances the queue), or null.
+        public static string CurrentToast()
+        {
+            float now = Time.unscaledTime;
+            if (now >= ToastUntil && toastQueue.Count > 0)
+            {
+                var (t, s) = toastQueue.Dequeue();
+                ToastText = t; ToastUntil = now + s; toastShownAt = now; toastSeconds = s;
+                if (toastQueue.Count > 0) ToastUntil = Mathf.Min(ToastUntil, now + Mathf.Max(MinToastSeconds, 0.4f * s));
+            }
+            return !string.IsNullOrEmpty(ToastText) && now < ToastUntil ? ToastText : null;
+        }
 
         public static string Fmt(double t) { int m = (int)(t / 60); int s = (int)(t % 60); return $"{m}:{s:00}"; }
 
