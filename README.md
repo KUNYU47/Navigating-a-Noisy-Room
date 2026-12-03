@@ -9,10 +9,10 @@ A PSY475 escape-room puzzle about selective attention. You are undercover in a n
 Get the zip for your computer from the [Releases page](../../releases). **Headphones are required.**
 
 - **Windows:** unzip everything, then run `Navigating a Noisy Room.exe`. If SmartScreen stops it, choose More info > Run anyway.
-- **macOS 10.15 or later:** unzip, then right-click (or Control-click) the app > Open > Open. You only need to do this the first time, because the app is unsigned. If macOS still blocks it, use System Settings > Privacy & Security > Open Anyway, or run this in Terminal:
+- **macOS 10.15 or later:** unzip, then right-click (or Control-click) the app > Open > Open. You only need to do this the first time, because the app is unsigned. If macOS still blocks it, use System Settings > Privacy & Security > Open Anyway. If it says the app is damaged (this happened with the first v3.1 download), type `xattr -cr ` in Terminal, drag the app into the window and press Enter, then right-click > Open:
 
 ```
-xattr -dr com.apple.quarantine "/path/to/Navigating a Noisy Room.app"
+xattr -cr "/path/to/Navigating a Noisy Room.app"
 ```
 
 ## How to play
@@ -77,6 +77,8 @@ powershell -ExecutionPolicy Bypass -Command "& ./tools/unity_pipeline.ps1 -Steps
 ```
 
 Steps: `import`, `setup`, `scene`, `bake`, `light`, `win`, `mac`, `zip`; with no `-Steps`, all of them run. `patch` (small scene fixes without a re-bake) runs only when named. Unity must be closed for this project.
+
+The Mac build is signed again after its last edit, and `tools/check_macos_signature.py` checks the signature before it is zipped.
 
 ## Art style
 

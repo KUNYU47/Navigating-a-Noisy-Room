@@ -3,12 +3,16 @@ native plugin binaries, 0644 elsewhere), which Windows' own zip tools leave out,
 .app starts on a Mac without chmod.
 
     python tools/zip_builds.py
+
+The Mac app is only zipped if its signature matches its files (check_macos_signature.py).
 """
 from __future__ import annotations
 
 import stat
 import zipfile
 from pathlib import Path
+
+from check_macos_signature import check
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILDS = ROOT / "game" / "Builds"
@@ -65,4 +69,7 @@ if __name__ == "__main__":
         zip_dir(win, BUILDS / "NavigatingANoisyRoom-Windows.zip", win, unix=False)
     app = BUILDS / "macOS" / "Navigating a Noisy Room.app"
     if app.exists():
+        problems = check(app)
+        if problems:
+            raise SystemExit("The Mac app was not zipped, its signature is broken:\n" + "\n".join(problems))
         zip_dir(app, BUILDS / "NavigatingANoisyRoom-macOS.zip", app.parent, unix=True)

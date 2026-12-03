@@ -1,5 +1,6 @@
 using System.IO;
 using UnityEditor;
+using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
@@ -40,6 +41,19 @@ namespace NoisyRoom.EditorTools
             if (s.result != BuildResult.Succeeded && Application.isBatchMode) EditorApplication.Exit(1);
         }
 
+        /// Unity ad-hoc signs the app before PostProcessBuild runs, so editing a file inside it breaks the signature
+        /// and macOS says the downloaded app is damaged. Sign it again with Unity's own tool, after the last edit.
+        /// (By reflection: the class is only there when Mac Build Support is installed.)
+        static void SignAgain(string app)
+        {
+            System.Reflection.MethodInfo sign = null;
+            foreach (var asm in System.AppDomain.CurrentDomain.GetAssemblies())
+                sign ??= asm.GetType("UnityEditor.OSXStandalone.MacOSCodeSigning")?.GetMethod("CodeSignAppBundle", new[] { typeof(string) });
+            if (sign == null) throw new BuildFailedException("[PocBuild] MacOSCodeSigning.CodeSignAppBundle not found: the app would be called damaged on a Mac");
+            sign.Invoke(null, new object[] { app });
+            Debug.Log("[PocBuild] signed again: " + app);
+        }
+
         /// macOS: tell Mono exactly where Steam Audio's libraries are, instead of relying on
         /// Unity's plugin-name lookup (which failed on a Catalina MacBook with DllNotFoundException: phonon).
         [UnityEditor.Callbacks.PostProcessBuild(100)]
@@ -56,6 +70,7 @@ namespace NoisyRoom.EditorTools
             text = text.Replace("</configuration>", map + "</configuration>");
             File.WriteAllText(cfg, text);
             Debug.Log("[PocBuild] added Steam Audio dllmap to " + cfg);
+            SignAgain(path);
         }
     }
 }

@@ -8,6 +8,9 @@
 *.so filter=lfs diff=lfs merge=lfs -text
 *.dylib filter=lfs diff=lfs merge=lfs -text
 game/Assets/Plugins/SteamAudio/Binaries/macOS/**/Contents/MacOS/* filter=lfs diff=lfs merge=lfs -text
+# signed files: any change, even to line endings, breaks the signature
+game/Assets/Plugins/SteamAudio/Binaries/macOS/**/Contents/Info.plist -text
+game/Assets/Plugins/SteamAudio/Binaries/macOS/**/_CodeSignature/CodeResources -text
 game/Assets/Acoustics/ProbeBatch_*.asset filter=lfs diff=lfs merge=lfs -text
 # 2K PBR texture sources and prepared textures, baked lightmaps / reflection probes
 art_source/**/*.jpg filter=lfs diff=lfs merge=lfs -text
