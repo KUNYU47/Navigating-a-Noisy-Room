@@ -1,15 +1,63 @@
 # Navigating a Noisy Room
 
-A PSY475 escape-room puzzle about selective attention. The player is a detective in a nightclub lounge, gets a reference sample of a witness's voice, and has to pick that voice out of four overlapping conversations to recover three clues: where the evidence case is, when it was moved, and its colour.
+A PSY475 escape-room puzzle about selective attention. You are undercover in a nightclub lounge with a voice sample of a witness, Wes. Pick his voice out of four overlapping conversations, then work out where the evidence case is, when it was moved and what colour it is.
 
-Built with Unity 2022.3 LTS and Steam Audio for Windows and macOS 10.15 Catalina or later.
+**Platforms:** Windows and macOS 10.15 (Catalina) or later. Made with Unity 2022.3 LTS and Steam Audio 4.6.1.
 
-| Document | What it is |
+## Download and play
+
+Get the zip for your computer from the [Releases page](../../releases). **Headphones are required.**
+
+- **Windows:** unzip everything, then run `Navigating a Noisy Room.exe`. If SmartScreen stops it, choose More info > Run anyway.
+- **macOS 10.15 or later:** unzip, then right-click (or Control-click) the app > Open > Open. You only need to do this the first time, because the app is unsigned. If macOS still blocks it, use System Settings > Privacy & Security > Open Anyway, or run this in Terminal:
+
+```
+xattr -dr com.apple.quarantine "/path/to/Navigating a Noisy Room.app"
+```
+
+## How to play
+
+Pass the headphone check, listen to Wes's voice, then enter the lounge. Walk up to people, face them and listen. Mark Wes, follow his clues, and answer on the case board by the entrance. At the end, a recap shows where each clue was said.
+
+The dance floor is louder and wilder than the lounge, and you cannot walk through its dancers.
+
+## Controls
+
+| Key | Action |
 | --- | --- |
-| [docs/01-architecture.md](docs/01-architecture.md) | Puzzle design, engine choice, reverb approach, run-time architecture, build and release |
-| [docs/02-script-by-time.md](docs/02-script-by-time.md) | The script in conversation order, with a master timeline (generated) |
-| [docs/03-script-by-person.md](docs/03-script-by-person.md) | The script by character, for recording sessions (generated) |
-| [docs/04-audio-asset-spec.md](docs/04-audio-asset-spec.md) | Audio formats, file names, how to record and chop clips |
+| WASD / arrows | Walk; you face, and hear, the way you walk |
+| Shift + arrows | Turn on the spot |
+| Ctrl + arrows | Walk slowly |
+| M | Mark the person you face (only "This is Wes" is checked) |
+| N | Type a note: Enter adds it and leaves the box; Esc leaves without adding. Click a note to edit it: Enter or clicking away saves, Esc cancels |
+| B | Bookmark this moment |
+| R | Play / stop Wes's voice sample |
+| `,` / `.` | Rewind / skip 5 s (or drag the timeline) |
+| Tab | Notebook |
+| H | Tips, one step at a time; each section can be folded |
+| O | Show / hide objectives and notes |
+| E | Case board (stand by it) |
+| Esc | Pause and settings |
+| F3 | CRT screen effect on / off |
+| ? | List of controls |
+
+## Settings
+
+- **Pause menu (Esc):** volumes, how far the room drops while Wes's sample plays, audio glitches, CRT look, text size, speaker bubbles and clue alerts. Settings are remembered, and "Reset sound to defaults" undoes your sound changes. Conversations stop while paused; the background plays on, 15 dB quieter.
+- **Audio tuning (F4):** "Save as my settings" writes `audio_tuning.json` to the game's persistent data folder. That file overrides the defaults, which are now roomier with a gentler distance fade: voice reverb 0.50, crowd reverb 0.72, crowd level -7.5 dB, fade steepness 0.55.
+
+## Developer keys and test flags
+
+Keys: F1 overlay, F2 direction test, F4 audio tuning, F9 impulse response.
+
+| Flag | Use |
+| --- | --- |
+| `-flowtest <dir>`, `-uitest <dir>` | Automatic play-through / screenshots of every screen |
+| `-selftest <png>`, `-irtest <dir>` | Screenshot check / impulse responses |
+| `-facingtest`, `-musictest`, `-bleedtest`, `-eventtest`, `-crowdtest` | Audio measurements |
+| `-skipintro` | Start in the lounge |
+| `-defaulttuning` | Use default settings; save nothing |
+| `-sessionlog` | Save a play log to the persistent data folder |
 
 ## Editing the script
 
@@ -20,24 +68,31 @@ pip install -r tools/requirements.txt
 python tools/render_script.py
 ```
 
-That rewrites both script views and `script/cues.csv` and warns about timing problems.
+This rewrites `script/cues.csv` and both script documents, and warns about timing problems.
 
-## Controls
+## Building
 
-WASD or arrows: walk (you face where you walk, shown by the small arrow, and hear the room from that direction). Shift + arrows: turn on the spot. Ctrl + arrows: walk slowly. M: mark the person you face (only "This is Wes" is checked). N: type a note in the left panel (Enter adds it with the current loop time; click a time to jump there). B: bookmark (a note line + a tick on the timeline). O: show / hide the objectives and notes panel. Tab: notebook (Play / Stop Wes's voice sample, questions, notes read-only). H: tips (later steps have "Jump" buttons). `,` and `.` or the bottom timeline: rewind or skip the conversations. E at the case board: answer. ?: list of controls. Esc: real pause with settings (master / voices / music volume, room level while the sample plays, CRT strength and distortion, audio glitches, text size, speaker bubbles, clue alerts), restart the lounge, replay the headphone check; settings are remembered. Dev: F1 overlay, F2 direction test, F3 CRT effect, F4 audio tuning (reverb, distance fade, crowd and event levels; presets and "Save as my settings", stored in `audio_tuning.json` in the game's persistent data folder, which overrides the defaults), F9 impulse response. Test modes: `-flowtest <dir>`, `-uitest <dir>`, `-selftest <png>`, `-facingtest`, `-irtest <dir>`, `-musictest`, `-bleedtest`, `-eventtest`, `-crowdtest` (the last five with `-skipintro`).
+```
+powershell -ExecutionPolicy Bypass -Command "& ./tools/unity_pipeline.ps1 -Steps win,mac,zip"
+```
+
+Steps: `import`, `setup`, `scene`, `bake`, `light`, `win`, `mac`, `zip`; with no `-Steps`, all of them run. `patch` (small scene fixes without a re-bake) runs only when named. Unity must be closed for this project.
 
 ## Art style
 
-The room itself is realistic: real-world ambientCG 2K PBR materials (colour, normal, roughness, AO) on Unity's Standard shader, lit by warm 2700 K pendant lamps, wall sconces and a teal strip over the back bar, with baked lightmaps and ambient occlusion. The cassette-futurism feel comes from a CRT monitor post-process on the camera (`game/Assets/Scripts/CrtEffect.cs`, shader in `game/Assets/Resources/CrtEffect.shader`: curvature and bezel, scanlines, aperture grille, colour fringing, glow, vignette; F3 toggles it, the pause menu has a strength slider, default 60 %) and the amber terminal UI (`RetroStyle.cs`). Characters keep their original Kenney colours; the gray see-through figures are "empty" crowd, not people to listen to.
+The room is realistic: ambientCG materials with baked warm lighting. A CRT monitor effect and an amber terminal interface give it a retro look. Gray see-through figures are background crowd, not people to listen to.
 
-Textures and sprites are prepared from `art_source/` (the 2K ambientCG sets; the old 512 px sources are in `art_source/Textures_512/`) by:
+`python tools/prepare_pbr.py` prepares the textures from `art_source/`; the `light` step re-bakes the lighting.
 
-```
-python tools/prepare_pbr.py --preview art_preview.png
-```
+## Documents
 
-Lights, lit materials and the lightmap bake are the pipeline step `light` (`game/Assets/Editor/PocLighting.cs`); it needs graphics, so it runs without `-nographics`:
+| Document | Contents |
+| --- | --- |
+| [docs/01-architecture.md](docs/01-architecture.md) | Design, reverb, code structure, build and release |
+| [docs/02-script-by-time.md](docs/02-script-by-time.md) | Script by conversation, with timeline (generated) |
+| [docs/03-script-by-person.md](docs/03-script-by-person.md) | Script by character (generated) |
+| [docs/04-audio-asset-spec.md](docs/04-audio-asset-spec.md) | Audio formats, file names and recording guide |
 
-```
-powershell -ExecutionPolicy Bypass -Command "& ./tools/unity_pipeline.ps1 -Steps light,win"
-```
+## Credits and licences
+
+The code is under the [MIT License](LICENSE). Third-party assets are listed in [docs/ASSET_LICENSES.md](docs/ASSET_LICENSES.md); the voices are for non-commercial use only.
